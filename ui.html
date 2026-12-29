@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>轨图 N · N Gauge Simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,"PingFang SC",sans-serif;color:#183631;background:#f3f5f1;--green:#086453;--edge:#dce3dc;--grey:#61766d;font-variant-numeric:tabular-nums}
+body,main,aside,section{display:flex;min-height:0}body,aside,section{flex-direction:column}body{height:100dvh;overflow:hidden}
+header,nav,footer,.row{display:flex;align-items:center;gap:8px}header,nav,footer,aside,.sheet{background:white}header{padding:12px 18px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:19px;letter-spacing:1px;margin-right:12px}h2{font-size:17px}small,.sub{font-size:12px;color:var(--grey)}.grow{flex:1}button,input,select{font:inherit;padding:7px 10px;background:white;color:inherit;border:1px solid var(--edge);border-radius:7px;min-width:0}
+button,select{cursor:pointer}button{white-space:nowrap}button:hover,.on{color:var(--green);border-color:#79ad9f;background:#eff9f5}button:disabled{opacity:.4;cursor:default}.primary,.primary:hover{background:#086453;color:#fff;border-color:transparent}.primary:hover{background:#064f44}button:focus-visible,input:focus,select:focus{outline:2px solid #81bead}
+main,section{flex:1;min-width:0}aside{width:265px;border-right:1px solid var(--edge);padding:15px 13px 8px;gap:10px}.row>*{min-width:0}
+#tabs{display:flex;flex-wrap:wrap;gap:5px}#tabs button{padding:4px 7px;font-size:12px}#list{flex:1;overflow:auto;min-height:0}
+.card{display:flex;align-items:center;gap:9px;text-align:left;width:100%;border:1px solid transparent;border-bottom:1px solid #edf0ed;padding:9px 4px;white-space:normal;line-height:1.45}.card b,.card small{display:block}.card b{font-size:13px}.card small{font-size:11px}.card svg{flex-shrink:0;background:#edf3ef;border-radius:6px}.card span{overflow-wrap:anywhere}
+nav,footer{padding:10px 14px;flex-wrap:wrap;border-bottom:1px solid var(--edge);font-size:13px}footer{border-top:1px solid var(--edge);border-bottom:none}#board{position:relative;flex:1;min-height:90px;overflow:hidden;background:#e9eeea}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#badge,#zoom{position:absolute;display:flex;gap:6px;align-items:center;left:15px;top:14px;background:#fffffff5;border:1px solid #d5e0db;border-radius:9px;box-shadow:0 1px 6px #1836310a;padding:6px;font-size:12px}
+#zoom{left:auto;right:14px}#badge{padding:10px 13px;pointer-events:none}#zoom button{padding:3px 7px}#meter{font:12px monospace}
+#tip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#173b36;color:white;padding:9px 15px;border-radius:8px;max-width:94%;width:max-content;pointer-events:none;font-size:13px}
+#ins{min-height:70px;padding:12px 16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--edge)}
+#ins input{width:88px;padding:5px}#ins button{padding:6px 8px}.bad{color:#ba431b}a{color:var(--green)}
+dialog{border:1px solid var(--edge);border-radius:14px;padding:22px;width:min(690px,96vw);max-height:90dvh;color:inherit;box-shadow:0 10px 50px #1d38331a}dialog::backdrop{background:#102e2a62}
+dialog .row{flex-wrap:wrap;margin-bottom:15px}dialog p{margin:13px 0}dialog label{display:block;font-size:13px;margin:7px 0}dialog input{width:100px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--edge)}th{background:#eef5f2}td input{width:80px;padding:4px}
+#records{max-height:53vh;overflow:auto}#records th{position:sticky;top:0}.help{background:#f5f8f5;padding:12px;border-radius:8px}.min{display:none}#speed{width:90px}#status{font-size:12px}
+@media(max-width:940px){aside{width:217px}header,footer,nav{padding:7px;gap:5px}button,select{padding:6px}#status,.wide{display:none}#badge{top:auto;bottom:10px}#ins{padding:8px}#zoom{top:8px;right:8px}}
+@media(max-width:710px){body{font-size:12px}h1{font-size:15px;margin:0}header{gap:4px}.min{display:block}aside{display:none;position:fixed;z-index:3;top:0;bottom:0;width:265px;box-shadow:0 0 0 100vw #18363155}aside.open{display:flex}#ins{max-height:140px;overflow:auto}#badge{font-size:10px;padding:6px}#tip{bottom:50px}nav,footer{font-size:11px}nav button{padding:5px}#speed{width:50px}}
+</style></head>
+<body>
+<header>
+<svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#086453" rx="10"/><path d="M9 27V9L27 27V9M6 9h6M24 27h6" stroke="white" stroke-width="3" fill="none"/><circle cx="27" cy="9" r="3" fill="#f9b44d"/></svg><h1>轨图 N</h1>
+<button id="plans">方案与尺寸</button><button id="undo" title="撤销">↶</button><button id="redo" title="重做">↷</button><span id="status"></span><div class="grow"></div>
+<button id="help">帮助</button><button id="load">导入</button><button id="save">导出方案</button><button class="primary" id="stock">库存与缺件</button>
+</header>
+<main><aside id="aside">
+<div class="row"><h2>零件库</h2><small id="total"></small><div class="grow"></div><button id="closeLib" class="min">关闭</button></div>
+<input type="search" id="search" placeholder="搜索型号、货号或名称">
+<select id="brand"><option value="">所有品牌</option><option>TOMIX</option><option>KATO</option><option>TOMYTEC</option><option>Fleischmann</option><option>Atlas</option><option>通用</option><option>自定义</option></select>
+<div id="tabs"></div><div id="list"></div><button id="custom">＋ 添加实测零件</button>
+</aside>
+<section>
+<nav><button id="library" class="min">零件库</button><button id="pick" class="on">选择</button><button id="ruler">测量接缝</button><button id="grid" class="on">网格</button><button id="snap" class="on">吸附</button><button id="labels">型号</button><div class="grow"></div>
+<select id="layer" title="选中新零件的层级"><option value="0">地面层</option><option value="1">高架层</option></select><button id="solo">仅当前层</button></nav>
+<div id="board"><canvas id="cv"></canvas><div id="badge"></div><div id="zoom"><button id="minus">−</button><span id="meter"></span><button id="plus">＋</button><button id="fit">适配</button></div><div hidden id="tip"></div></div>
+<div class="sheet" id="ins"></div>
+<footer><button id="play" class="primary">▶ 试跑</button><input id="speed" type="range" min="10" max="500" value="150" title="示意速度 mm/s"><div class="grow"></div><button id="checks"></button><span id="pos" class="wide"></span></footer>
+</section></main><dialog id="modal"></dialog><input hidden id="file" type="file" accept=".json">
+<script>
+'use strict';
+/*BUNDLE*/
+</script></body></html>
