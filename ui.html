@@ -20,25 +20,43 @@ dialog .row{flex-wrap:wrap;margin-bottom:15px}dialog p{margin:13px 0}dialog labe
 #records{max-height:53vh;overflow:auto}#records th{position:sticky;top:0}.help{background:#f5f8f5;padding:12px;border-radius:8px}.min{display:none}#speed{width:90px}#status{font-size:12px}
 @media(max-width:940px){aside{width:217px}header,footer,nav{padding:7px;gap:5px}button,select{padding:6px}#status,.wide{display:none}#badge{top:auto;bottom:10px}#ins{padding:8px}#zoom{top:8px;right:8px}}
 @media(max-width:710px){body{font-size:12px}h1{font-size:15px;margin:0}header{gap:4px}.min{display:block}aside{display:none;position:fixed;z-index:3;top:0;bottom:0;width:265px;box-shadow:0 0 0 100vw #18363155}aside.open{display:flex}#ins{max-height:140px;overflow:auto}#badge{font-size:10px;padding:6px}#tip{bottom:50px}nav,footer{font-size:11px}nav button{padding:5px}#speed{width:50px}}
+header{background:#123932;color:white;gap:10px;padding:12px 18px}header button{color:#eef8f6;border-color:#ffffff36;background:#ffffff09}header .primary{background:#c6edba;color:#103b2d;font-weight:650}header .primary:hover{background:#a7db9a}header #status{color:#c4d9cf}
+h1{display:flex;align-items:center;gap:10px}h1 span{font-size:10px;letter-spacing:2px;color:#a3c8bd}
+button{transition:background .13s}button.on{background:#ddf3e8;color:#085a47;border-color:#a7cdbf;font-weight:650}button.emphasis{color:#065b4a;background:#eaf6f1;border-color:#8dbfad}
+#ins input[type=checkbox]{width:auto}aside{width:272px;padding:16px 14px 10px}#tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+#list{scrollbar-width:thin}#list .card{padding:10px 5px;gap:10px}#list .on{box-shadow:inset 3px 0 #007b5a;background:#e7f5ed}#list .card b{font-weight:620}.card small{line-height:1.55}
+#board{background-color:#eaf0ee;background-image:radial-gradient(#b5c6bf 0.7px,transparent 0.9px);background-size:16px 16px}#zoom,#badge{border-radius:7px}
+nav{padding:9px 14px}.divider{height:22px;width:1px;background:var(--edge);margin:0 3px}
+.params{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}.params label{display:flex;flex-direction:column;gap:4px}.params input{width:100%}.finding{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--edge)}h3{font-size:15px;margin:13px 0 3px}.help{background:#edf6f0}
+#checks{font-weight:600}#modeHint{padding:10px 15px;background:#f7faf7;border-bottom:1px solid var(--edge);color:#526961;font-size:12px;display:flex;align-items:center;gap:8px}
+#modeHint b{color:#065b4a}#ins{padding:10px 14px;min-height:60px}#ins small{font-size:12px}.card i{font-size:11px;color:#997231;font-style:normal} .mini{font-size:12px;padding:5px 8px}
+#toggles{display:flex;gap:5px;align-items:center}#toggles button{font-size:12px;padding:5px 8px}
+@media(max-width:1120px){h1 span,.wide{display:none}aside{width:230px}header{gap:6px;padding:9px}nav{gap:4px;padding:7px}nav button,nav select{padding:6px}.divider{display:none}#modeHint{padding:6px 9px}#ins{padding:8px}#toggles{gap:4px}}
+@media(max-width:960px){#modeHint span{display:none}#modeHint{justify-content:space-between}#badge{bottom:8px;left:8px}#ins{max-height:150px;overflow:auto}#tabs button{padding:5px 2px}#speed{width:52px}#pos{display:none}}
+@media(max-width:710px){aside{width:265px}header{gap:4px}#modeHint{display:none}.params{grid-template-columns:repeat(2,1fr)}#ins{font-size:12px;max-height:135px}#checks{font-size:11px;padding:5px}footer{gap:4px}#speed{display:none}#zoom{top:5px;right:5px}#badge{display:none}h1{margin:0}header svg{width:25px}#brand{min-height:34px}}
+#ins input[type=checkbox]{width:auto}#ins label{white-space:nowrap}#ins .grow{overflow-wrap:anywhere}#ins{max-height:28vh;overflow:auto}header button:hover{color:#123932}button:focus-visible{outline:3px solid #df9d22}
+#levels{gap:5px;flex-shrink:0}#ins>.grow{min-width:145px}#ins>.grow:first-child{min-width:190px}
+@media(min-width:711px) and (max-width:880px){aside{width:206px;padding:11px 9px}nav{font-size:12px;gap:3px}nav button,nav select{padding:6px 4px}#levels{gap:3px}#ins{font-size:12px}}
+@media(max-width:710px){#ins{max-height:24vh}#levels{margin-left:auto}nav{gap:5px}header{padding:6px}}
 </style></head>
 <body>
 <header>
-<svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#086453" rx="10"/><path d="M9 27V9L27 27V9M6 9h6M24 27h6" stroke="white" stroke-width="3" fill="none"/><circle cx="27" cy="9" r="3" fill="#f9b44d"/></svg><h1>轨图 N</h1>
-<button id="plans">方案与尺寸</button><button id="undo" title="撤销">↶</button><button id="redo" title="重做">↷</button><span id="status"></span><div class="grow"></div>
+<svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#086453" rx="10"/><path d="M9 27V9L27 27V9M6 9h6M24 27h6" stroke="white" stroke-width="3" fill="none"/><circle cx="27" cy="9" r="3" fill="#f9b44d"/></svg><h1>轨图 N <span>LAYOUT STUDIO</span></h1>
+<button id="plans">方案与尺寸</button><button id="undo" title="撤销">↶ 撤销</button><button id="redo" title="重做">↷ 重做</button><span id="status"></span><div class="grow"></div>
 <button id="help">帮助</button><button id="load">导入</button><button id="save">导出方案</button><button class="primary" id="stock">库存与缺件</button>
 </header>
 <main><aside id="aside">
 <div class="row"><h2>零件库</h2><small id="total"></small><div class="grow"></div><button id="closeLib" class="min">关闭</button></div>
 <input type="search" id="search" placeholder="搜索型号、货号或名称">
-<select id="brand"><option value="">所有品牌</option><option>TOMIX</option><option>KATO</option><option>TOMYTEC</option><option>Fleischmann</option><option>Atlas</option><option>通用</option><option>自定义</option></select>
-<div id="tabs"></div><div id="list"></div><button id="custom">＋ 添加实测零件</button>
+<select id="brand"><option value="">所有品牌</option><option>TOMIX</option><option>PECO</option><option>长鸣</option><option>KATO</option><option>TOMYTEC</option><option>Fleischmann</option><option>Atlas</option><option>通用</option><option>自定义</option></select>
+<div id="tabs"></div><div class="row"><button id="favs" class="mini">☆ 收藏</button><button id="myKit" class="mini">已有库存</button><button id="clear" class="mini">重置</button></div><div id="list"></div><button id="custom">＋ 添加实测零件</button>
 </aside>
 <section>
-<nav><button id="library" class="min">零件库</button><button id="pick" class="on">选择</button><button id="ruler">测量接缝</button><button id="grid" class="on">网格</button><button id="snap" class="on">吸附</button><button id="labels">型号</button><div class="grow"></div>
-<select id="layer" title="选中新零件的层级"><option value="0">地面层</option><option value="1">高架层</option></select><button id="solo">仅当前层</button></nav>
-<div id="board"><canvas id="cv"></canvas><div id="badge"></div><div id="zoom"><button id="minus">−</button><span id="meter"></span><button id="plus">＋</button><button id="fit">适配</button></div><div hidden id="tip"></div></div>
+<nav><button id="library" class="min">零件库</button><button id="pick" class="on">选择</button><button id="ruler">测量</button><button id="fill" class="emphasis">自动补轨</button><span class="divider"></span><button id="settings">工程参数</button><button id="showEnv">限界</button><span class="divider"></span><button id="grid" class="on">网格</button><button id="snap" class="on">吸附</button><button id="labels">型号</button><div class="grow"></div>
+<div class="row" id="levels"><select id="layer" title="选中新零件的层级"><option value="0">地面层</option><option value="1">高架层</option></select><button id="solo">仅当前层</button></div></nav>
+<div id="modeHint"><b id="activeMode">选择与移动</b><span id="how"></span><div class="grow"></div><small id="rulesHint"></small></div><div id="board"><canvas id="cv"></canvas><div id="badge"></div><div id="zoom"><button id="minus">−</button><span id="meter"></span><button id="plus">＋</button><button id="fit">适配</button></div><div hidden id="tip"></div></div>
 <div class="sheet" id="ins"></div>
-<footer><button id="play" class="primary">▶ 试跑</button><input id="speed" type="range" min="10" max="500" value="150" title="示意速度 mm/s"><div class="grow"></div><button id="checks"></button><span id="pos" class="wide"></span></footer>
+<footer><button id="play" class="primary">▶ 试跑</button><input id="speed" type="range" min="10" max="500" value="150" title="示意速度 mm/s"><div class="grow"></div><button id="checks" title="按问题逐项定位"></button><span id="pos" class="wide"></span></footer>
 </section></main><dialog id="modal"></dialog><input hidden id="file" type="file" accept=".json">
 <script>
 'use strict';

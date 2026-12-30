@@ -274,3 +274,77 @@ for(const [id,l,n] of [[9100,222],[9101,111],[9102,57.5],[9103,55.5],[9104,27.5]
 for(const [r,angles,ids] of [[192,[45,15,7.5],[9120,9122,9123]],[225.6,[45,15,7.5],[9125,9127,9128]],[396.4,[30,15],[9130,9131]],[430,[30,15],[9135,9136]]])
  angles.forEach((a,i)=>register('FL'+ids[i],'Fleischmann','fl',{r,a,sku:ids[i],name:'R'+r+'-'+a}));
 register('AT2501','Atlas','at',{l:127,sku:2501,name:'Code 80 直轨 5″'});
+
+// Additional nominal geometries. A SKU may contain more than one component.
+Object.assign(sources,{
+ ps:'https://www.ccbrailroad.com.ar/manuales/peco_2002.pdf#page=20',
+ ps2:'https://trainpanel.com/en/blog/peco-code-80-tracks',
+ ks2:'https://www.katomodels.com/unitrackplan/common_parts_namelist.pdf',
+ kt:'https://www.katomodels.com/product/n/unitram_expand_tvs',
+ kb:'https://www.katomodels.com/product/n/diotown_bldg',
+ tbr:'https://www.tomytec.co.jp/tomix/nyumon/tomixrail/img/tomixrail_standard.pdf',
+ tre:'https://www.tomytec.co.jp/tomix/products/n/3277.html',
+ tf:'https://www.tomytec.co.jp/tomix/products/img/20240411-8.pdf'
+});
+const brands=[T,K,'PECO','长鸣','TOMYTEC','Fleischmann','Atlas','通用','自定义'];
+for(const [no,l] of [[1,87],[2,58],[10,87],[11,174]]){
+ const id='ST-'+no;
+ register(id,'PECO',no===10?'ps2':'ps',{name:id+(no===10?' 供电':' 直轨'),sku:id,l,special:no===10})
+}
+for(const [no,r,a] of [[3,228,22.5],[4,228,11.25],[12,228,45],[14,263.5,22.5],[15,263.5,45],[16,298.5,22.5],[17,298.5,45],[18,333.4,22.5],[19,333.4,45]]){
+ const id='ST-'+no;
+ register(id,'PECO',no>=16?'ps2':'ps',{sku:id,r,a})
+}
+for(const branch of [-1,1]){
+ const side=branch===1?'右':'左',id=branch===1?'ST-5':'ST-6';
+ register(id,'PECO','ps',{sku:id,name:id+' '+side+'岔',branch,l:87,br:228,ba:22.5,approx:true});
+ const xid=branch===1?'ST-50':'ST-51';
+ register(xid,'PECO','ps2',{sku:xid,name:xid+' '+side+'交叉',l:87,cross:87,ca:22.5*branch,approx:true})
+}
+for(const [num,name,w,d,slug] of [
+ [203,'机车库',95,48,'engine-shed'],[208,'双坡站台雨棚',200,43,'apex-platform-canopy'],
+ [210,'站台坡道（单件）',120,40,'platform-ramps-2-per-pack'],[229,'煤场',66,23,'coal-depot'],
+ [204,'英式站房',110,32,'station-building'],[207,'车站雨棚',153,82,'gwr-station-train-shed'],
+ [220,'石造货仓',90,70,'stone-goods-shed'],[223,'木造信号楼',60,25,'gwr-wooden-signal-box-inc-interior']]){
+ const id='Ratio'+num;
+ sources[id]='https://peco-uk.com/products/'+num+'-ratio-n-'+slug;
+ register(id,'PECO',id,{sku:'RATIO '+num,name,w,d,h:0,style:'hall'})
+}
+for(const [l,sku] of [[29,'091'],[45.5,'091'],[33,'092'],[38,'092']])
+ register('KS'+l,K,'ks2',{name:'S'+l+' 调整轨',sku:'20-'+sku,l});
+for(const [num,l,name] of [['021',124,'平交道'],['026',124,'上轨器'],['032',64,'解钩轨'],['045',62,'转接轨'],['220/221L',60,'4 号左补轨'],['220/221R',60,'4 号右补轨']])
+ register('K'+num,K,'ks2',{name,sku:'20-'+num,l,special:true});
+register('R381-10',K,'ks2',{r:381,a:10,sku:'20-141'});
+for(const [n,l] of [['014',186],['024',124],['033',62]]) register('40-'+n,K,'kt',{l,g:25,sku:'40-'+n,name:'UNITRAM '+l,system:'tram',special:true});
+for(const [num,name,w] of [[436,'租户楼',112],[437,'时装大厦',112],[438,'商办楼 A',124],[439,'商办楼 B',124]]){
+ for(const suffix of ['',num===439?'B':'C']){
+  const sku='23-'+num+suffix;
+  register(sku,K,'kb',{sku,name,w,d:112,h:0,style:'tower'})
+ }
+}
+for(const [name,l,g,colors] of [
+ ['曲弦大桁架桥',560,37,['红','绿']],['单线桁架桥',280,0,['蓝','红','深绿']],
+ ['复线桁架桥',280,37,['蓝','绿','米白']],['复线混凝土桥',280,37,['灰']],
+ ['低桁架桥',140,0,['蓝','红']],['上承板梁桥',140,0,['红','深绿']],
+ ['下承板梁桥',140,0,['蓝']],['混凝土拱桥',140,0,['灰']],['槽形梁桥',70,0,['红','深绿']],
+ ['栈桥',280,0,['象牙白']]]){
+ for(const col of colors){
+  const key=name+' '+col;
+  register('T-'+key,T,name==='栈桥'?'tre':'tbr',{l,g,high:true,name:key,bridge:true,sku:name==='栈桥'?3277:undefined})
+ }
+}
+for(const [l,variants] of [[140,['普通','石板']],[70,['普通','石板','绿化']]])
+ for(const type of variants)register('WT'+l+type,T,'tbr',{l,name:'路面 S'+l+' '+type,special:true,system:'tram'});
+for(const [n,title] of [[4236,'Seicomart'],[4237,'全家']]){
+ const src=n===4236?'tc':'tf';
+ for(const [key,name,d] of [['A','店面',70],['B','停车区',75],['C','含停车区',145]])
+ register('T'+n+key,T,src,{sku:n,name:title+' '+name,w:140,d,h:0,style:key==='B'?'road':'shop'})
+}
+Object.assign(catalog.store,{sku:4235,h:0});
+catalog.shops.h=0;
+register('pier','通用',null,{name:'单柱桥墩',w:22,d:18,h:52,style:'pier',approx:true});
+register('portal','通用',null,{name:'门式桥墩',w:84,d:18,h:52,style:'pier',opening:60,approx:true});
+for(const c of Object.values(catalog)){
+ if(c.id.startsWith('20-4')&&c.name.includes('桥'))c.bridge=true;
+ if(!c.w&&(c.px||c.cross||c.branch))c.approx=true;
+}

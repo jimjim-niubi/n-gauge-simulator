@@ -5,6 +5,7 @@ const fmt=(n,d=4)=>Number(n.toFixed(d))+'', mm=n=>fmt(n)+' mm';
 let s=preset('high'),stock={},report,chosen=null,kind='全部',tool='pick',addID='',anchor=null,measureEnd=null,ghost=null;
 let scale=1,fitScale=1,dx=0,dy=0,ww,hh,dpr,drag=null,grid=true,snap=true,solo=false,labels=false,level=0,sign=1,angle=0;
 let playing=false,distance=0,previous=0,handle=0,toastTimer;
+let fillPreview=[],favorites=new Set(),inStockOnly=false;
 const undo=[],redo=[],baseIDs=new Set(Object.keys(catalog));
 function toast(t,timeout=2800){
  clearTimeout(toastTimer);$('tip').textContent=t;$('tip').hidden=false;
@@ -16,7 +17,7 @@ function resize(fit=false){
  const oldW=ww,oldH=hh;
  if(!ww||!hh)fit=true;
  const rect=cv.getBoundingClientRect();ww=rect.width;hh=rect.height;dpr=Math.min(devicePixelRatio||1,2);
- cv.width=ww*dpr;cv.height=hh*dpr;fitScale=Math.max(.00001,Math.min(Math.max(1,ww-86)/s.W,Math.max(1,hh-140)/s.H));
+ cv.width=ww*dpr;cv.height=hh*dpr;fitScale=Math.max(.00001,Math.min(Math.max(1,ww-86)/s.W,Math.max(hh*.55,hh-140)/s.H));
  if(fit){scale=fitScale;dx=(ww-s.W*scale)/2;dy=(hh-s.H*scale)/2+8}else{dx+=(ww-oldW)/2;dy+=(hh-oldH)/2}
  draw();
 }
@@ -40,7 +41,12 @@ function building(g){
  const {c,p}=g,{w,d,style}=c;
  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a*rad);ctx.translate(-w/2,-d/2);
  rectangle(0,0,w,d,'#dfe4d9');
- if(style==='road'){
+ if(style==='pier'){
+  const gate=c.opening?(p.opening??c.opening):0;
+  rectangle(0,0,w,d,'#d0d0c7');
+  if(gate){rectangle((w-gate)/2,0,gate,d,'#a5bbc7');rectangle((w-gate)/2,2,gate,d-4,'#f7f7ec')}
+  for(const x of [0,(w+gate)/2])rectangle(x,0,(w-gate)/2,d,'#6c7774');
+ }else if(style==='road'){
   rectangle(0,4,w,d-8,'#9ca8a8');path([{x:0,y:d/2},{x:w,y:d/2}],'white',1.8,[10,9]);
   for(let i=0;i<3;i++)rectangle(w*.8+5*i,7,2,d-14,'#e7eced');
  }else if(style==='platform'||style==='display'){
@@ -122,7 +128,7 @@ function draw(){
    rectangle(v.x-tw/2,v.y-30*u,tw,18*u,sel?'#ab4615':'#224840de');caption(v.x,v.y-21*u,txt,'white')
   }
  }
- if(!drag?.moving)for(const v of report.open)if(show(v.g)){dot(v,4*u,'#cf5131');dot(v,2*u,'white')}
+ overlay(u,parts); if(!drag?.moving)for(const v of report.open)if(show(v.g)){dot(v,4*u,'#cf5131');dot(v,2*u,'white')}
  for(const r of report.residuals)if(show(r.a.g))dot(r.a,4*u,'#ec9c18');
  if(anchor){dot(anchor,5*u,'#943ab1');if(measureEnd){path([anchor,measureEnd],'#943ab1',2*u,[4*u,3*u]);dot(measureEnd,5*u,'#943ab1')}}
  $('meter').textContent=Math.round(scale/fitScale*100)+'%';
@@ -140,19 +146,26 @@ function play(v){
 
 function source(c){return sources[c.src]?`<a target="_blank" rel="noopener" href="${sources[c.src]}">规格来源 ↗</a>`:'自定尺寸'}
 function icon(c){
- const svg= c.w?'<rect x="9" y="11" width="32" height="19" rx="1" fill="#c6d1c3"/><path d="M8 13L24 5L41 13V21H8Z" fill="#bc795a"/><path d="M14 25H35" stroke="#466e64" stroke-width="4" stroke-dasharray="5 3"/>':
+ const svg= c.style==='pier'?'<path fill="#687975" d="M5 9H45V15H41V31H34V15H16V31H9V15H5Z"/>':
+ c.bridge?'<path d="M3 25H47M4 25L14 10L25 25L36 10L46 25M14 10H36" fill="none" stroke="#ae6438" stroke-width="3"/>':
+ c.cross?'<path d="M3 28L47 8M3 8L47 28" fill="none" stroke="#0c7163" stroke-width="3"/>':c.w?'<rect x="9" y="11" width="32" height="19" rx="1" fill="#c6d1c3"/><path d="M8 13L24 5L41 13V21H8Z" fill="#bc795a"/><path d="M14 25H35" stroke="#466e64" stroke-width="4" stroke-dasharray="5 3"/>':
  '<path d="'+(c.r?'M5 29Q14 6 44 6':'M4 18H46')+(c.g?(c.r?' M16 32Q24 17 45 17':' M4 28H46'):'')+(c.branch?' M4 18Q26 18 46 5':c.px?' M4 18L46 28 M4 28L46 18':'')+'" fill="none" stroke="'+(c.brand===K?'#26669d':'#0c7163')+'" stroke-width="4"/>';
  return '<svg width="49" height="36" viewBox="0 0 50 36">'+svg+'</svg>';
 }
 function library(){
  const q=$('search').value.trim().toLowerCase(),brand=$('brand').value;
- const matches=Object.values(catalog).filter(c=>(!q||[c.name,c.id,c.sku,c.brand,info(c)].join(' ').toLowerCase().includes(q))&&(!brand||brand===c.brand||brand==='自定义'&&c.custom)&&(kind==='全部'||kind===category(c)));
+ const matches=Object.values(catalog).filter(c=>(!favoriteOnly||favorites.has(c.id))&&(!inStockOnly||stock[c.id]>0)&&(!q||[c.name,c.id,c.sku,c.brand,info(c)].join(' ').toLowerCase().includes(q))&&(!brand||brand===c.brand||brand==='自定义'&&c.custom)&&(kind==='全部'||kind===category(c)||kind==='桥梁'&&(c.bridge||c.high||c.style==='pier')||kind==='实测'&&c.custom));
  $('total').textContent=matches.length+' / '+Object.keys(catalog).length;
- $('tabs').innerHTML=['全部','直轨','弯轨','复线','道岔','场景'].map(k=>`<button class="${k===kind?'on':''}">${k}</button>`).join('');
- $('list').innerHTML=matches.map(c=>`<button class="card ${addID===c.id?'on':''}" data-id="${esc(c.id)}">${icon(c)}<span><b>${esc(c.name)}</b><small>${esc(c.brand)} ${esc(c.sku||'')}<br>${info(c)}</small></span></button>`).join('')||'没有匹配项';
+ $('tabs').innerHTML=['全部','直轨','弯轨','复线','道岔','场景','桥梁','实测'].map(k=>`<button class="${k===kind?'on':''}">${k}</button>`).join('');
+ $('list').innerHTML=matches.map(c=>`<button class="card ${addID===c.id?'on':''}" data-id="${esc(c.id)}">${icon(c)}<span><b>${favorites.has(c.id)?'★ ':''}${esc(c.name)}</b><small>${esc(c.brand)} ${esc(c.sku||'')}<br>${info(c)}</small>${stock[c.id]?'<i>库存 '+stock[c.id]+' 件</i>':''}</span></button>`).join('')||(brand==='长鸣'?'<p class="help">长鸣零件待实测。点下方「添加实测零件」输入实物长度或半径，即可在此使用。</p>':'<p class="help">暂无匹配项，请重置筛选或添加实测零件。</p>');
 }
 function inspect(){
  const el=$('ins');
+ $('activeMode').textContent=({fill:'自动补轨',pick:chosen?'编辑零件':'选择与移动',ruler:'测量',add:'连续铺设'})[tool];
+ $('how').textContent=({fill:'点两个红色开口，预览后确认。',pick:'拖动零件或空白区域，滚轮缩放。',ruler:'依次点取起点和终点。',add:'R 旋转，F 换弯向，Esc 完成。'})[tool];
+ const cfg=config(s);
+ $('rulesHint').textContent='最小 R'+cfg.minR+' · 坡度 ≤ '+cfg.grade+'% · 净高 ≥ '+mm(cfg.height+cfg.margin);
+ if(tool==='fill'){fillPanel(el);return}
  if(tool==='ruler'){
   if(!anchor||!measureEnd){el.textContent=anchor?'再点一个端点或空白位置':'依次点击两个轨道端点。紫色虚线显示间距，按 Esc 退出。';return}
   const m=measure(anchor,measureEnd),axis=anchor.g&&measureEnd.g;
@@ -162,20 +175,20 @@ function inspect(){
  }
  const c=catalog[addID||chosen?.id];
  if(!c){
-  el.innerHTML='<b>地面 <span style="color:#197a69">━</span>　高架 <span style="color:#23679d">━</span></b><span class="grow">从零件库选取后点画布铺设，拖动空白平移，滚轮缩放。</span><button id="calc">配轨计算</button>';
+  el.innerHTML='<b>地面 <span style="color:#197a69">━</span>　高架 <span style="color:#23679d">━</span></b><span class="grow">从左侧选件，再点击画布铺设。</span><button id="calc">配轨计算</button>';
   $('calc').onclick=calculator;return
  }
  const p=chosen;
  el.innerHTML=`<span><b>${esc(c.name)}</b>　${info(c)} <small>${esc(c.brand)} ${esc(c.sku||'')} · ${source(c)}</small></span>${p?['x','y','a'].map((v,i)=>`<label>${['X','Y','角度'][i]} <input type="number" step="any" data-field="${v}" value="${fmt(p[v],8)}"></label>`).join(''):'<small>点击放置 · 可连续铺设 · '+fmt(angle)+'°</small>'}
  <button id="rot">旋转 15°</button>${c.r?'<button id="flip">弯向 '+((p?p.sign:sign)>0?'右':'左')+'</button>':''}
  ${p?(c.px||c.branch?'<button id="switch">切换道岔</button>':'')+'<button id="copy">复制</button><button id="raise">'+(p.z?'降到地面':'升到高架')+'</button><button id="del" class="bad">删除</button>':'<button id="stop">完成</button>'}`;
- for(const b of el.querySelectorAll('input'))b.onchange=()=>{if(b.value!==''&&Math.abs(+b.value)<1e6)edit(()=>p[b.dataset.field]=+b.value);else inspect()};
+ decorateSelection(c,p,el); for(const b of el.querySelectorAll('input'))b.onchange=()=>{if(b.value!==''&&Math.abs(+b.value)<1e6)edit(()=>p[b.dataset.field]=+b.value);else inspect()};
  $('rot').onclick=()=>rotate(15);
  if($('flip'))$('flip').onclick=flip;
  if(p){
   $('copy').onclick=()=>edit(()=>{chosen={...p,x:p.x+30,y:p.y+30};s.items.push(chosen)});
   $('del').onclick=remove;
-  $('raise').onclick=()=>edit(()=>{p.z=1-p.z;level=p.z;$('layer').value=level});
+  $('raise').onclick=()=>edit(()=>{p.z=1-p.z;delete p.h0;delete p.h1;level=p.z;$('layer').value=level});
   if(!c.w&&!c.px&&!c.branch&&!c.cross){
    const more=document.createElement('button');more.textContent='连续延伸';el.appendChild(more);
    more.onclick=()=>{
@@ -185,7 +198,7 @@ function inspect(){
      if(!valid())return;
      edit(()=>{for(let i=0;i<+$('count').value;i++){
       const end=lane(chosen,c.r,c.a,c.l,0).at(-1);
-      chosen=item(p.id,end.x,end.y,end.a,p.z,p.sign);s.items.push(chosen)
+      const h=heights(chosen,config(s))[1];chosen=item(p.id,end.x,end.y,end.a,p.z,p.sign);if(h!==(p.z?config(s).upper:0))chosen.h0=h;s.items.push(chosen)
      }});
      dlg.close()
     }
@@ -195,7 +208,7 @@ function inspect(){
  }else $('stop').onclick=()=>mode('pick');
 }
 function mode(t,id=''){
- tool=t;addID=id;chosen=ghost=anchor=measureEnd=null;angle=0;sign=1;
+ tool=t;addID=id;fillPreview=[];focusRisk=null;$('fill').classList.toggle('on',t==='fill');chosen=ghost=anchor=measureEnd=null;angle=0;sign=1;
  $('ruler').classList.toggle('on',t==='ruler');$('pick').classList.toggle('on',t==='pick');
  cv.style.cursor=t==='pick'?'default':'crosshair';
  library();inspect();draw()
@@ -204,12 +217,12 @@ function rotate(a){if(chosen)edit(()=>chosen.a=mod(chosen.a+a,360));else{angle=m
 function flip(){if(chosen)edit(()=>chosen.sign*=-1);else{sign*=-1;if(ghost)ghost.sign=sign;inspect();draw()}}
 function remove(){if(chosen)edit(()=>{s.items.splice(s.items.indexOf(chosen),1);chosen=null})}
 function persist(){
- try{localStorage.setItem('railplan.1',JSON.stringify({s,stock}));$('status').textContent='已存本机'}catch{$('status').textContent='请导出备份'}
+ try{localStorage.setItem('railplan.1',JSON.stringify({s,stock,favorites:[...favorites]}));$('status').textContent='已存本机'}catch{$('status').textContent='请导出备份'}
 }
 function update(){
- play(false);distance=0;report=analyze(s);
- $('checks').textContent=report.loops.length+' 条环线 · '+report.open.length+' 开口 · '+report.residuals.length+' 微差 · '+(report.off.length+report.overlap.length)+' 风险 ›';
- $('checks').className=report.open.length||report.off.length||report.overlap.length?'bad':'';
+ play(false);distance=0;focusRisk=null;report=analyze(s);
+ $('checks').textContent=report.loops.length+' 条环线 · '+report.open.length+' 开口 · '+report.residuals.length+' 微差 · '+(report.off.length+report.alerts.length)+' 提示 ›';
+ $('checks').className=report.open.length||report.off.length||report.alerts.length?'bad':'';
  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
  inspect();draw();persist()
 }
@@ -255,6 +268,12 @@ cv.onpointerdown=e=>{
  if(e.button===2){mode('pick');return}
  cv.setPointerCapture(e.pointerId);
  const v=pos(e);
+ if(e.button!==1&&tool==='fill'){
+  const q=closest(v,report.open.filter(a=>show(a.g)),Math.max(2,19/scale));
+  if(!q){toast('请点击红色开口，拖动空白区可平移。');drag={p:null,a:e.clientX,b:e.clientY,dx,dy};return}
+  if(!anchor||measureEnd){anchor=q;measureEnd=null;fillPreview=[]}else measureEnd=q;
+  inspect();draw();return
+ }
  if(e.button!==1&&tool==='ruler'){
   if(measureEnd){anchor=measureEnd=null}
   if(anchor)measureEnd=atPort(e);else anchor=atPort(e);inspect();draw();return
@@ -262,7 +281,7 @@ cv.onpointerdown=e=>{
  if(e.button!==1&&tool==='add'){
   const p=preview(e);ghost=null;edit(()=>s.items.push(p));return
  }
- chosen=e.button===1?null:hit(v)||null;drag={moving:null,p:chosen,old:chosen&&{...chosen},a:e.clientX,b:e.clientY,dx,dy};
+ focusRisk=null;chosen=e.button===1?null:hit(v)||null;drag={moving:null,p:chosen,old:chosen&&{...chosen},a:e.clientX,b:e.clientY,dx,dy};
  inspect();draw()
 };
 cv.onpointermove=e=>{
@@ -286,6 +305,16 @@ $('list').onclick=e=>{
  const c=catalog[id];if(c.high){level=1;$('layer').value=1}
  mode('add',id);$('aside').classList.remove('open')
 };
+$('settings').onclick=settingsDialog;
+$('fill').onclick=()=>mode('fill');
+$('showEnv').onclick=()=>{$('showEnv').classList.toggle('on',outlines=!outlines);draw()};
+$('favs').onclick=()=>{$('favs').classList.toggle('on',favoriteOnly=!favoriteOnly);library()};
+$('myKit').onclick=()=>{$('myKit').classList.toggle('on',inStockOnly=!inStockOnly);library()};
+function resetLibrary(){
+ $('brand').value=$('search').value='';kind='全部';favoriteOnly=inStockOnly=false;
+ for(const id of ['favs','myKit'])$(id).classList.remove('on');library()
+}
+$('clear').onclick=resetLibrary;
 $('tabs').onclick=e=>{if(e.target.tagName==='BUTTON'){kind=e.target.textContent;library()}};
 $('search').oninput=$('brand').onchange=library;
 $('library').onclick=()=>$('aside').classList.add('open');$('closeLib').onclick=()=>$('aside').classList.remove('open');
@@ -301,7 +330,7 @@ $('undo').onclick=()=>restore(undo,redo);$('redo').onclick=()=>restore(redo,undo
 window.onkeydown=e=>{
  if(dlg.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  const k=e.key.toLowerCase();
- if(k==='escape')mode('pick');
+ if(k==='escape'){mode('pick');$('aside').classList.remove('open')}
  else if(k==='delete'||k==='backspace')remove();
  else if(k==='r')rotate(e.shiftKey?-15:15);
  else if(k==='f'&&catalog[chosen?.id||addID]?.r)flip();
@@ -324,22 +353,22 @@ $('plans').onclick=()=>{
  <p>改尺寸时保留原坐标。容差只用于判定试跑是否连通，微差仍会标记。填 0 即严格模式。</p>
  <div class="row"><button class="primary" id="resize">应用尺寸与容差</button><button id="blank">新建空白图</button></div>
  <h2>载入示例</h2><p>替换当前画面，可撤销。建议先导出需保留的方案。</p>
- <div class="row" id="presets"><button data-p="basic">TOMIX 双线</button><button data-p="high">城市高架四线</button><button data-p="large">5.6 m 长编组</button><button data-p="kato">KATO 双线</button><button data-p="show">站区展示</button><button data-p="gap">140 mm 接缝测试</button></div>
- <button id="calc">配轨计算</button>`);
+ <div class="row" id="presets"><button data-p="bench">补轨与桥梁练习</button><button data-p="peco">PECO 双线</button><button data-p="basic">TOMIX 双线</button><button data-p="high">城市高架四线</button><button data-p="large">5.6 m 长编组</button><button data-p="kato">KATO 双线</button><button data-p="show">站区展示</button><button data-p="gap">140 mm 接缝测试</button></div>
+ <button id="planCalc">配轨计算</button>`);
  function apply(name){
   if(!valid())return;
   remember(snapshot());const d=name?preset(name):s;
   if(!name||name==='blank')Object.assign(d,{W:+$('W').value,H:+$('H').value,tol:+$('tol').value});
-  d.custom=s.custom;level=0;$('layer').value=0;solo=false;$('solo').classList.remove('on');
+  d.custom=s.custom;if(name==='blank')d.settings=config(s);level=0;$('layer').value=0;solo=false;$('solo').classList.remove('on');
   dlg.close();install(d);resize(true);
   if(name==='gap')toast('上排正好，中排超长 5 mm，下排短 37 mm。点击检查可定位。',6000)
  }
  $('blank').onclick=()=>apply('blank');$('resize').onclick=()=>apply();
  $('presets').onclick=e=>{if(e.target.dataset.p)apply(e.target.dataset.p)};
- $('calc').onclick=calculator
+ $('planCalc').onclick=calculator
 };
 function calculator(){
- modal('直轨配轨计算',`<div class="row"><select id="calcBrand"><option>TOMIX</option><option>KATO</option><option>Fleischmann</option><option>Atlas</option></select>${number('target','目标间隙 mm',140,.01,20000)}${number('deg','铺设偏角 °',0,-180,180)}</div>
+ modal('直轨配轨计算',`<div class="row"><select id="calcBrand"><option>TOMIX</option><option>PECO</option><option>长鸣</option><option>KATO</option><option>Fleischmann</option><option>Atlas</option></select>${number('target','目标间隙 mm',140,.01,20000)}${number('deg','铺设偏角 °',0,-180,180)}</div>
  <label>直轨长度相加，单位 mm　<input style="width:100%" id="expr" value="72.5 + 72.5"></label>
  <p id="answer" class="help"></p><p>假设所有直轨保持同一方向。两端要同时满足位置与切线要求。推荐组合只考虑固定单线直轨长度。</p>`);
  function run(){
@@ -350,22 +379,8 @@ function calculator(){
  }
  for(const e of dlg.querySelectorAll('input,select'))e.oninput=run;run()
 }
-$('checks').onclick=()=>{
- const r=report,arr=[];
- for(const {a,b,d} of r.residuals)arr.push([a,'微差 '+mm(d)+' · 容差内，未拉伸']);
- for(const a of r.open){
-  const b=closest(a,r.open.filter(b=>a.g!==b.g&&compatible(a.g,b.g)&&Math.abs(diff(b.a,a.a+180))<.01),5000);
-  let msg='开口';
-  if(b){const m=measure(a,b);msg+=' · 最近反向口 '+(m.x<0?'重叠 ':'留白 ')+mm(Math.abs(m.x))+' · 横偏 '+mm(m.y)}
-  arr.push([a,msg])
- }
- for(const g of r.off)arr.push([{...g.p,g},'超出桌面']);
- for(const g of r.overlap)arr.push([{...g.p,g},'建筑靠近或覆盖同层轨道']);
- modal('几何检查',`<p>${r.loops.length} 条试跑环线 · 容差 ${mm(s.tol??.3)} · ${arr.length} 条提示</p>
- <div id="records">${arr.map(([a,t],i)=>`<p><button data-j="${i}">定位</button>　${esc(a.g.c.name)}　${t}</p>`).join('')||'没有发现开口、越界或建筑压轨。'}</div>
- <p class="sub">查找同品牌同层最近反向端口，可能位于另一线。检查只估算平面占用，不检验所有轨道重叠、桥墩、车辆限界或电气连接。</p>`);
- $('records').onclick=e=>{if(!e.target.dataset.j)return;const a=arr[+e.target.dataset.j][0];dlg.close();mode('pick');level=a.g.p.z;$('layer').value=level;chosen=a.g.p;center(a,Math.max(scale,3));inspect()}
-};
+$('checks').onclick=diagnostics;
+dlg.onclose=()=>{library();if(tool==='fill'){inspect();draw()}};
 function download(name,data,type='application/json'){
  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -401,28 +416,30 @@ $('stock').onclick=()=>{
 
 
 $('custom').onclick=()=>{
- modal('录入零件',`<div class="row"><input id="title" maxlength="48" placeholder="零件名称" class="grow" required><select id="type"><option>建筑</option><option>直轨</option><option>弯轨</option></select><select id="sys"><option>自定义</option><option>TOMIX</option><option>KATO</option><option>Fleischmann</option><option>Atlas</option></select></div>
+ modal('录入零件',`<div class="row"><input id="title" maxlength="48" placeholder="零件名称" class="grow" required><select id="type"><option>建筑</option><option>直轨</option><option>弯轨</option></select><select id="sys"><option>自定义</option><option>TOMIX</option><option>PECO</option><option>长鸣</option><option>KATO</option><option>Fleischmann</option><option>Atlas</option></select></div>
  <div class="row" id="values"></div><p>轨道只吸附到同层、同系统端点。自定尺寸随方案一起保存。</p><button class="primary" id="ok">录入并放置</button>`);
  function params(){
   $('values').innerHTML=[number('v1','长',100)+number('v2','宽',80)+number('v3','高',60),number('v1','长度',140),number('v1','半径',317)+number('v2','角度 °',45,.01,180)][$('type').selectedIndex]+' mm'
  }
- $('type').onchange=params;params();
+ $('type').onchange=params;params();if([...$('sys').options].some(o=>o.value===$('brand').value))$('sys').value=$('brand').value;
  $('ok').onclick=()=>{
   if(!valid())return;
   const id='u'+Date.now(),v=+$('v1').value,m=+$('v2')?.value;
   const c={id,name:$('title').value,brand:$('sys').value,custom:true,...[{w:v,d:m,h:+$('v3')?.value,style:'house'},{l:v},{r:v,a:m}][$('type').selectedIndex]};
-  edit(()=>{s.custom.push(c);catalog[id]=c});dlg.close();$('search').value='';$('brand').value='';kind='全部';mode('add',id);$('aside').classList.remove('open')
+  edit(()=>{s.custom.push(c);catalog[id]=c});dlg.close();resetLibrary();mode('add',id);$('aside').classList.remove('open')
  }
 };
 $('help').onclick=()=>modal('使用说明',`<p><b>1　开始铺轨</b></p>选择「方案与尺寸」新建画布，最大 100 × 100 米。左侧点选零件，再点画布连续放置。端点靠近自动对齐。地面为绿，高架为蓝。按 Alt 临时关闭吸附，右键或 Esc 结束铺设。
 <p><b>2　精调坐标</b></p>轨道采用起端中心，建筑采用中心点。角度顺时针为正，0° 向右。按 R 旋转 15°，F 反向弯曲，方向键移 1 mm，Alt 加方向键移 0.1 mm。按 Delete 删除。拖动空白平移，滚轮缩放。
-<p><b>3　检查误差</b></p>红点是开口，橙点是试跑容差内的微差，默认 0.3 mm。可设为 0。选择「测量接缝」依次点两个端点，或打开下方检查表定位。模型不会自动伸缩。双渡线内部路径仅为示意，场景图形为自绘占地简图。<p><b>4　保存</b></p>自动保存仅保留最后一个方案，本地文件换位置可能丢失。请分别导出方案和库存。试跑仅展示连通关系。`);
+<p><b>3　检查误差</b></p>红点是开口，黄色三角是工程提示，橙点是试跑容差内的微差，默认 0.3 mm。可设为 0。选择「测量」依次点两个端点，或打开下方检查表定位。模型不会自动伸缩。双渡线内部路径仅为示意，场景图形为自绘占地简图。<p><b>4　工程检查</b></p>选中轨道点「坡度」设置起终标高，选中桥墩填写高度。点击「工程参数」修改车辆尺寸和允许坡度。「限界」显示车体扫掠宽度。点底部提示定位冲突。
+<p><b>5　自动补轨</b></p>点击「自动补轨」，依次点两个红色开口。也可从「开口列表」按坐标选起点和终点。绿色预览可确认铺入。可勾选仅使用库存。想试一试可打开「补轨练习」。
+<p><b>6　保存</b></p>自动保存仅保留最后一个方案，本地文件换位置可能丢失。请分别导出方案和库存。试跑仅展示连通关系。`);
 function parsePlan(d){
  const between=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
  if(!d||d.version!==1||!between(d.W,50,1e5)||!between(d.H,50,1e5)||!between(d.tol??0,0,1)||!Array.isArray(d.items)||d.items.length>15000||!Array.isArray(d.custom)||d.custom.length>5000)throw Error();
  const ids=new Set(baseIDs);
  const custom=d.custom.map(c=>{
-  if(!/^u[0-9]+$/.test(c.id)||ids.has(c.id)||typeof c.name!=='string'||c.name.length>80||!['自定义',T,K,'Fleischmann','Atlas'].includes(c.brand))throw Error();
+  if(!/^u[0-9]+$/.test(c.id)||ids.has(c.id)||typeof c.name!=='string'||c.name.length>80||!brands.includes(c.brand))throw Error();
   ids.add(c.id);const x={id:c.id,brand:c.brand,name:c.name,custom:true};
   if(between(c.l,1,1e5))return {...x,l:c.l};
   if(between(c.r,1,1e5)&&between(c.a,.01,180))return {...x,r:c.r,a:c.a};
@@ -431,9 +448,15 @@ function parsePlan(d){
  });
  const items=d.items.map(p=>{
   if(!ids.has(p.id)||![p.x,p.y,p.a].every(n=>between(n,-1e6,1e6))||![1,-1].includes(p.sign)||![0,1].includes(p.z))throw Error();
-  return {...item(p.id,p.x,p.y,p.a,p.z,p.sign),switch:!!p.switch}
+  const x={...item(p.id,p.x,p.y,p.a,p.z,p.sign),switch:!!p.switch};
+  for(const [id,m,n] of [['h0',-500,2000],['h1',-500,2000],['bh',.1,2000],['opening',1,83],['deck',0,100]]){
+   if(p[id]===undefined)continue;
+   if(!between(p[id],m,n))throw Error();
+   x[id]=p[id]
+  }
+  return x
  });
- return {W:d.W,H:d.H,tol:d.tol??.3,version:1,custom,items}
+ return {settings:validateSettings(d.settings),W:d.W,H:d.H,tol:d.tol??.3,version:1,custom,items}
 }
 function readStock(v){
  if(!v||typeof v!=='object'||Array.isArray(v))throw Error();
@@ -458,7 +481,7 @@ $('file').onchange=async e=>{
 };
 try{
  const data=JSON.parse(localStorage.getItem('railplan.1'));
- if(data){s=parsePlan(data.s);stock=readStock(data.stock)}
+ if(data){s=parsePlan(data.s);stock=readStock(data.stock);favorites=new Set(data.favorites||[])}
 }catch{toast('未能恢复本地草稿，请用导出的 JSON 打开。')}
 install(s);resize(true);new ResizeObserver(()=>resize(false)).observe(cv);
 

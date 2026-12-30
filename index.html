@@ -20,25 +20,43 @@ dialog .row{flex-wrap:wrap;margin-bottom:15px}dialog p{margin:13px 0}dialog labe
 #records{max-height:53vh;overflow:auto}#records th{position:sticky;top:0}.help{background:#f5f8f5;padding:12px;border-radius:8px}.min{display:none}#speed{width:90px}#status{font-size:12px}
 @media(max-width:940px){aside{width:217px}header,footer,nav{padding:7px;gap:5px}button,select{padding:6px}#status,.wide{display:none}#badge{top:auto;bottom:10px}#ins{padding:8px}#zoom{top:8px;right:8px}}
 @media(max-width:710px){body{font-size:12px}h1{font-size:15px;margin:0}header{gap:4px}.min{display:block}aside{display:none;position:fixed;z-index:3;top:0;bottom:0;width:265px;box-shadow:0 0 0 100vw #18363155}aside.open{display:flex}#ins{max-height:140px;overflow:auto}#badge{font-size:10px;padding:6px}#tip{bottom:50px}nav,footer{font-size:11px}nav button{padding:5px}#speed{width:50px}}
+header{background:#123932;color:white;gap:10px;padding:12px 18px}header button{color:#eef8f6;border-color:#ffffff36;background:#ffffff09}header .primary{background:#c6edba;color:#103b2d;font-weight:650}header .primary:hover{background:#a7db9a}header #status{color:#c4d9cf}
+h1{display:flex;align-items:center;gap:10px}h1 span{font-size:10px;letter-spacing:2px;color:#a3c8bd}
+button{transition:background .13s}button.on{background:#ddf3e8;color:#085a47;border-color:#a7cdbf;font-weight:650}button.emphasis{color:#065b4a;background:#eaf6f1;border-color:#8dbfad}
+#ins input[type=checkbox]{width:auto}aside{width:272px;padding:16px 14px 10px}#tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+#list{scrollbar-width:thin}#list .card{padding:10px 5px;gap:10px}#list .on{box-shadow:inset 3px 0 #007b5a;background:#e7f5ed}#list .card b{font-weight:620}.card small{line-height:1.55}
+#board{background-color:#eaf0ee;background-image:radial-gradient(#b5c6bf 0.7px,transparent 0.9px);background-size:16px 16px}#zoom,#badge{border-radius:7px}
+nav{padding:9px 14px}.divider{height:22px;width:1px;background:var(--edge);margin:0 3px}
+.params{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}.params label{display:flex;flex-direction:column;gap:4px}.params input{width:100%}.finding{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--edge)}h3{font-size:15px;margin:13px 0 3px}.help{background:#edf6f0}
+#checks{font-weight:600}#modeHint{padding:10px 15px;background:#f7faf7;border-bottom:1px solid var(--edge);color:#526961;font-size:12px;display:flex;align-items:center;gap:8px}
+#modeHint b{color:#065b4a}#ins{padding:10px 14px;min-height:60px}#ins small{font-size:12px}.card i{font-size:11px;color:#997231;font-style:normal} .mini{font-size:12px;padding:5px 8px}
+#toggles{display:flex;gap:5px;align-items:center}#toggles button{font-size:12px;padding:5px 8px}
+@media(max-width:1120px){h1 span,.wide{display:none}aside{width:230px}header{gap:6px;padding:9px}nav{gap:4px;padding:7px}nav button,nav select{padding:6px}.divider{display:none}#modeHint{padding:6px 9px}#ins{padding:8px}#toggles{gap:4px}}
+@media(max-width:960px){#modeHint span{display:none}#modeHint{justify-content:space-between}#badge{bottom:8px;left:8px}#ins{max-height:150px;overflow:auto}#tabs button{padding:5px 2px}#speed{width:52px}#pos{display:none}}
+@media(max-width:710px){aside{width:265px}header{gap:4px}#modeHint{display:none}.params{grid-template-columns:repeat(2,1fr)}#ins{font-size:12px;max-height:135px}#checks{font-size:11px;padding:5px}footer{gap:4px}#speed{display:none}#zoom{top:5px;right:5px}#badge{display:none}h1{margin:0}header svg{width:25px}#brand{min-height:34px}}
+#ins input[type=checkbox]{width:auto}#ins label{white-space:nowrap}#ins .grow{overflow-wrap:anywhere}#ins{max-height:28vh;overflow:auto}header button:hover{color:#123932}button:focus-visible{outline:3px solid #df9d22}
+#levels{gap:5px;flex-shrink:0}#ins>.grow{min-width:145px}#ins>.grow:first-child{min-width:190px}
+@media(min-width:711px) and (max-width:880px){aside{width:206px;padding:11px 9px}nav{font-size:12px;gap:3px}nav button,nav select{padding:6px 4px}#levels{gap:3px}#ins{font-size:12px}}
+@media(max-width:710px){#ins{max-height:24vh}#levels{margin-left:auto}nav{gap:5px}header{padding:6px}}
 </style></head>
 <body>
 <header>
-<svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#086453" rx="10"/><path d="M9 27V9L27 27V9M6 9h6M24 27h6" stroke="white" stroke-width="3" fill="none"/><circle cx="27" cy="9" r="3" fill="#f9b44d"/></svg><h1>轨图 N</h1>
-<button id="plans">方案与尺寸</button><button id="undo" title="撤销">↶</button><button id="redo" title="重做">↷</button><span id="status"></span><div class="grow"></div>
+<svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#086453" rx="10"/><path d="M9 27V9L27 27V9M6 9h6M24 27h6" stroke="white" stroke-width="3" fill="none"/><circle cx="27" cy="9" r="3" fill="#f9b44d"/></svg><h1>轨图 N <span>LAYOUT STUDIO</span></h1>
+<button id="plans">方案与尺寸</button><button id="undo" title="撤销">↶ 撤销</button><button id="redo" title="重做">↷ 重做</button><span id="status"></span><div class="grow"></div>
 <button id="help">帮助</button><button id="load">导入</button><button id="save">导出方案</button><button class="primary" id="stock">库存与缺件</button>
 </header>
 <main><aside id="aside">
 <div class="row"><h2>零件库</h2><small id="total"></small><div class="grow"></div><button id="closeLib" class="min">关闭</button></div>
 <input type="search" id="search" placeholder="搜索型号、货号或名称">
-<select id="brand"><option value="">所有品牌</option><option>TOMIX</option><option>KATO</option><option>TOMYTEC</option><option>Fleischmann</option><option>Atlas</option><option>通用</option><option>自定义</option></select>
-<div id="tabs"></div><div id="list"></div><button id="custom">＋ 添加实测零件</button>
+<select id="brand"><option value="">所有品牌</option><option>TOMIX</option><option>PECO</option><option>长鸣</option><option>KATO</option><option>TOMYTEC</option><option>Fleischmann</option><option>Atlas</option><option>通用</option><option>自定义</option></select>
+<div id="tabs"></div><div class="row"><button id="favs" class="mini">☆ 收藏</button><button id="myKit" class="mini">已有库存</button><button id="clear" class="mini">重置</button></div><div id="list"></div><button id="custom">＋ 添加实测零件</button>
 </aside>
 <section>
-<nav><button id="library" class="min">零件库</button><button id="pick" class="on">选择</button><button id="ruler">测量接缝</button><button id="grid" class="on">网格</button><button id="snap" class="on">吸附</button><button id="labels">型号</button><div class="grow"></div>
-<select id="layer" title="选中新零件的层级"><option value="0">地面层</option><option value="1">高架层</option></select><button id="solo">仅当前层</button></nav>
-<div id="board"><canvas id="cv"></canvas><div id="badge"></div><div id="zoom"><button id="minus">−</button><span id="meter"></span><button id="plus">＋</button><button id="fit">适配</button></div><div hidden id="tip"></div></div>
+<nav><button id="library" class="min">零件库</button><button id="pick" class="on">选择</button><button id="ruler">测量</button><button id="fill" class="emphasis">自动补轨</button><span class="divider"></span><button id="settings">工程参数</button><button id="showEnv">限界</button><span class="divider"></span><button id="grid" class="on">网格</button><button id="snap" class="on">吸附</button><button id="labels">型号</button><div class="grow"></div>
+<div class="row" id="levels"><select id="layer" title="选中新零件的层级"><option value="0">地面层</option><option value="1">高架层</option></select><button id="solo">仅当前层</button></div></nav>
+<div id="modeHint"><b id="activeMode">选择与移动</b><span id="how"></span><div class="grow"></div><small id="rulesHint"></small></div><div id="board"><canvas id="cv"></canvas><div id="badge"></div><div id="zoom"><button id="minus">−</button><span id="meter"></span><button id="plus">＋</button><button id="fit">适配</button></div><div hidden id="tip"></div></div>
 <div class="sheet" id="ins"></div>
-<footer><button id="play" class="primary">▶ 试跑</button><input id="speed" type="range" min="10" max="500" value="150" title="示意速度 mm/s"><div class="grow"></div><button id="checks"></button><span id="pos" class="wide"></span></footer>
+<footer><button id="play" class="primary">▶ 试跑</button><input id="speed" type="range" min="10" max="500" value="150" title="示意速度 mm/s"><div class="grow"></div><button id="checks" title="按问题逐项定位"></button><span id="pos" class="wide"></span></footer>
 </section></main><dialog id="modal"></dialog><input hidden id="file" type="file" accept=".json">
 <script>
 'use strict';
@@ -319,6 +337,80 @@ for(const [r,angles,ids] of [[192,[45,15,7.5],[9120,9122,9123]],[225.6,[45,15,7.
  angles.forEach((a,i)=>register('FL'+ids[i],'Fleischmann','fl',{r,a,sku:ids[i],name:'R'+r+'-'+a}));
 register('AT2501','Atlas','at',{l:127,sku:2501,name:'Code 80 直轨 5″'});
 
+// Additional nominal geometries. A SKU may contain more than one component.
+Object.assign(sources,{
+ ps:'https://www.ccbrailroad.com.ar/manuales/peco_2002.pdf#page=20',
+ ps2:'https://trainpanel.com/en/blog/peco-code-80-tracks',
+ ks2:'https://www.katomodels.com/unitrackplan/common_parts_namelist.pdf',
+ kt:'https://www.katomodels.com/product/n/unitram_expand_tvs',
+ kb:'https://www.katomodels.com/product/n/diotown_bldg',
+ tbr:'https://www.tomytec.co.jp/tomix/nyumon/tomixrail/img/tomixrail_standard.pdf',
+ tre:'https://www.tomytec.co.jp/tomix/products/n/3277.html',
+ tf:'https://www.tomytec.co.jp/tomix/products/img/20240411-8.pdf'
+});
+const brands=[T,K,'PECO','长鸣','TOMYTEC','Fleischmann','Atlas','通用','自定义'];
+for(const [no,l] of [[1,87],[2,58],[10,87],[11,174]]){
+ const id='ST-'+no;
+ register(id,'PECO',no===10?'ps2':'ps',{name:id+(no===10?' 供电':' 直轨'),sku:id,l,special:no===10})
+}
+for(const [no,r,a] of [[3,228,22.5],[4,228,11.25],[12,228,45],[14,263.5,22.5],[15,263.5,45],[16,298.5,22.5],[17,298.5,45],[18,333.4,22.5],[19,333.4,45]]){
+ const id='ST-'+no;
+ register(id,'PECO',no>=16?'ps2':'ps',{sku:id,r,a})
+}
+for(const branch of [-1,1]){
+ const side=branch===1?'右':'左',id=branch===1?'ST-5':'ST-6';
+ register(id,'PECO','ps',{sku:id,name:id+' '+side+'岔',branch,l:87,br:228,ba:22.5,approx:true});
+ const xid=branch===1?'ST-50':'ST-51';
+ register(xid,'PECO','ps2',{sku:xid,name:xid+' '+side+'交叉',l:87,cross:87,ca:22.5*branch,approx:true})
+}
+for(const [num,name,w,d,slug] of [
+ [203,'机车库',95,48,'engine-shed'],[208,'双坡站台雨棚',200,43,'apex-platform-canopy'],
+ [210,'站台坡道（单件）',120,40,'platform-ramps-2-per-pack'],[229,'煤场',66,23,'coal-depot'],
+ [204,'英式站房',110,32,'station-building'],[207,'车站雨棚',153,82,'gwr-station-train-shed'],
+ [220,'石造货仓',90,70,'stone-goods-shed'],[223,'木造信号楼',60,25,'gwr-wooden-signal-box-inc-interior']]){
+ const id='Ratio'+num;
+ sources[id]='https://peco-uk.com/products/'+num+'-ratio-n-'+slug;
+ register(id,'PECO',id,{sku:'RATIO '+num,name,w,d,h:0,style:'hall'})
+}
+for(const [l,sku] of [[29,'091'],[45.5,'091'],[33,'092'],[38,'092']])
+ register('KS'+l,K,'ks2',{name:'S'+l+' 调整轨',sku:'20-'+sku,l});
+for(const [num,l,name] of [['021',124,'平交道'],['026',124,'上轨器'],['032',64,'解钩轨'],['045',62,'转接轨'],['220/221L',60,'4 号左补轨'],['220/221R',60,'4 号右补轨']])
+ register('K'+num,K,'ks2',{name,sku:'20-'+num,l,special:true});
+register('R381-10',K,'ks2',{r:381,a:10,sku:'20-141'});
+for(const [n,l] of [['014',186],['024',124],['033',62]]) register('40-'+n,K,'kt',{l,g:25,sku:'40-'+n,name:'UNITRAM '+l,system:'tram',special:true});
+for(const [num,name,w] of [[436,'租户楼',112],[437,'时装大厦',112],[438,'商办楼 A',124],[439,'商办楼 B',124]]){
+ for(const suffix of ['',num===439?'B':'C']){
+  const sku='23-'+num+suffix;
+  register(sku,K,'kb',{sku,name,w,d:112,h:0,style:'tower'})
+ }
+}
+for(const [name,l,g,colors] of [
+ ['曲弦大桁架桥',560,37,['红','绿']],['单线桁架桥',280,0,['蓝','红','深绿']],
+ ['复线桁架桥',280,37,['蓝','绿','米白']],['复线混凝土桥',280,37,['灰']],
+ ['低桁架桥',140,0,['蓝','红']],['上承板梁桥',140,0,['红','深绿']],
+ ['下承板梁桥',140,0,['蓝']],['混凝土拱桥',140,0,['灰']],['槽形梁桥',70,0,['红','深绿']],
+ ['栈桥',280,0,['象牙白']]]){
+ for(const col of colors){
+  const key=name+' '+col;
+  register('T-'+key,T,name==='栈桥'?'tre':'tbr',{l,g,high:true,name:key,bridge:true,sku:name==='栈桥'?3277:undefined})
+ }
+}
+for(const [l,variants] of [[140,['普通','石板']],[70,['普通','石板','绿化']]])
+ for(const type of variants)register('WT'+l+type,T,'tbr',{l,name:'路面 S'+l+' '+type,special:true,system:'tram'});
+for(const [n,title] of [[4236,'Seicomart'],[4237,'全家']]){
+ const src=n===4236?'tc':'tf';
+ for(const [key,name,d] of [['A','店面',70],['B','停车区',75],['C','含停车区',145]])
+ register('T'+n+key,T,src,{sku:n,name:title+' '+name,w:140,d,h:0,style:key==='B'?'road':'shop'})
+}
+Object.assign(catalog.store,{sku:4235,h:0});
+catalog.shops.h=0;
+register('pier','通用',null,{name:'单柱桥墩',w:22,d:18,h:52,style:'pier',approx:true});
+register('portal','通用',null,{name:'门式桥墩',w:84,d:18,h:52,style:'pier',opening:60,approx:true});
+for(const c of Object.values(catalog)){
+ if(c.id.startsWith('20-4')&&c.name.includes('桥'))c.bridge=true;
+ if(!c.w&&(c.px||c.cross||c.branch))c.approx=true;
+}
+
 const rad=Math.PI/180,cos=a=>Math.cos(a*rad),sin=a=>Math.sin(a*rad);
 const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
 const mod=(a,n)=>((a%n)+n)%n;
@@ -356,7 +448,8 @@ function geometry(p){
  }
  return {p,c,paths,ports,edges};
 }
-function compatible(a,b){return a.p.z===b.p.z&&a.c.brand===b.c.brand}
+function sameSystem(a,b){return a.c.brand===b.c.brand&&(a.c.system||'rail')===(b.c.system||'rail')}
+function compatible(a,b){return a.p.z===b.p.z&&sameSystem(a,b)}
 function projectSnap(p,all,limit){
  const m=geometry(p);let best=null;
  for(const g of all)if(g.p!==p&&compatible(g,m))for(const b of g.ports)for(const a of m.ports){
@@ -368,10 +461,11 @@ function projectSnap(p,all,limit){
  p.a=mod(p.a+delta,360);p.x=q.x;p.y=q.y;return true;
 }
 function analyze(s){
- const parts=s.items.map(geometry),ports=[],edges=[],off=[],open=[],loops=[],overlap=[];
+ const cfg=config(s),steps=[],parts=s.items.map(geometry),ports=[],edges=[],off=[],open=[],loops=[],overlap=[];
  for(const g of parts){
   const i=ports.length;
-  for(const v of g.ports)ports.push({...v,g});
+  const [h0,h1]=heights(g.p,cfg);
+  g.ports.forEach((v,k)=>ports.push({...v,g,k,h:k%2?h1:h0}));
   for(const e of g.edges){
    const link={start:ports[i+e.src],end:ports[i+e.dst],pts:e.pts};
    link.start.link=link;link.end.link=link;edges.push(link);
@@ -389,10 +483,14 @@ function analyze(s){
   bins.get(k).push(a);
  }
  for(const a of ports)if(!a.peer){
-  let candidate,dd=(s.tol??.3)+1e-7;
+  let candidate,mismatch,dd=(s.tol??.3)+1e-7;
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)
    for(const b of bins.get(key(Math.floor(a.x)+i,Math.floor(a.y)+j))||[])
-    if(!b.peer&&a.g!==b.g&&compatible(a.g,b.g)&&Math.abs(diff(a.a,b.a+180))<1e-7&&dist(a,b)<dd){candidate=b;dd=dist(a,b)}
+    if(!b.peer&&a.g!==b.g&&sameSystem(a.g,b.g)&&Math.abs(diff(a.a,b.a+180))<1e-7&&dist(a,b)<dd){
+     if(Math.abs(a.h-b.h)>1e-6)mismatch=b;
+     else{candidate=b;dd=dist(a,b)}
+    }
+  if(!candidate&&mismatch)steps.push([a,mismatch]);
   if(candidate){a.peer=candidate;candidate.peer=a;if(dd>1e-7)residuals.push({a,b:candidate,d:dd})}else open.push(a);
  }
  for(const start of edges)if(!start.used){
@@ -408,10 +506,10 @@ function analyze(s){
    loops.push({z:start.start.g.p.z,pts,length});
   }
  }
- for(const a of parts)if(a.box)for(const b of parts)if(a!==b&&a.p.z===b.p.z&&!b.box&&dist(a.p,b.p)<Math.hypot(a.c.w,a.c.d)/2+(b.c.l||b.c.r*b.c.a*rad)+(b.c.g||0)+40){
-  if(b.samples.some(v=>{const h=local(a.p,v);return Math.abs(h.x)<a.c.w/2+9&&Math.abs(h.y)<a.c.d/2+9}))overlap.push(a);
- }
- return {parts,ports,residuals,off,open,loops,overlap:[...new Set(overlap)]};
+ const result={parts,ports,residuals,off,open,loops,steps,overlap:[]};
+ result.alerts=engCheck(s,result);
+ result.overlap=[...new Set(result.alerts.filter(a=>a.g.box).map(a=>a.g))];
+ return result;
 }
 function local(p,v){return tr({x:0,y:0,a:-p.a},v.x-p.x,v.y-p.y)}
 function locate(loop,s){
@@ -437,6 +535,20 @@ function preset(name){
   chain((s.W-catalog[straight].l*n)/2,s.H/2-r,0,z,[...half,...half]);
  }
  if(name==='blank')return s;
+ if(name==='bench'){
+  s.W=1600;s.H=850;
+  put('S280',100,130);put('S280',520,130);
+  put('C317-45',1040,160);put('pier',1158,201);
+  put('S280',100,415);put('S280',380,415);put('S280',660,415);
+  distribute(s.items.slice(-3),0,36);
+  put('S280',760,265,90);put('portal',760,381,0,0);
+  put('S280',1070,650);put('S280',1210,510,90,1);
+  return s
+ }
+ if(name==='peco'){
+  s.W=1400;s.H=750;s.settings={minR:220};oval(263.5,'ST-15','ST-11',4);oval(228,'ST-12','ST-11',4);
+  put('Ratio204',620,520);put('Ratio220',850,380);return s
+ }
  if(name==='large'){
   s.W=5600;s.H=2200;
   for(const [r,code,z] of [[317,'C317-45',0],[354,'C354-45',0],[446.5,'DC465',1]])oval(r,code,z?'DS280':'S280',16,z);
@@ -480,15 +592,467 @@ function bill(s,stock){
  return [...rows].map(([id,n])=>({id,n,have:stock[id]||0,need:Math.max(0,n-(stock[id]||0))}));
 }
 function exactFill(target,brand){
- // Half-millimetre units for fixed straight tracks. Ignore SKU variants.
- const n=Math.round(target*2);
- if(n<1||n>40000||Math.abs(n-target*2)>1e-6)return null;
- const lengths=[...new Set(Object.values(catalog).filter(c=>c.brand===brand&&c.l&&!c.g&&!c.branch&&!c.cross&&!c.high&&Number.isInteger(2*c.l)&&!/供电|触点|解钩/.test(c.name)).map(c=>c.l*2))].sort((a,b)=>b-a);
- const count=new Array(n+1).fill(Infinity),pick=[];count[0]=0;
- for(let i=1;i<=n;i++)for(const l of lengths)if(l<=i&&count[i-l]+1<count[i]){count[i]=count[i-l]+1;pick[i]=l}
- if(!pick[n])return null;
- const r={};for(let i=n;i;i-=pick[i])r[pick[i]/2]=(r[pick[i]/2]||0)+1;
+ const pool=Object.values(catalog).filter(c=>c.brand===brand&&c.l&&!c.g&&!c.branch&&!c.cross&&!c.high&&!c.special&&!c.approx&&!/供电|触点|解钩/.test(c.name));
+ const pieces=cover(target,pool);
+ if(!pieces?.length)return null;
+ const r={};for(const c of pieces)r[c.l]=(r[c.l]||0)+1;
  return Object.entries(r).map(([l,k])=>l+' × '+k).join(' + ');
+}
+
+// Rail heights relative to the board's reference railhead, in mm. Levels are display groups.
+const defaults={upper:60,deck:9,grade:3,length:134,width:18,height:32,bogies:90,margin:1,minR:280};
+const config=s=>({...defaults,...s.settings});
+function heights(p,cfg){
+ const h=p.h0??(p.z?cfg.upper:0);
+ return [h,p.h1??h]
+}
+function runLength(c){return c.r?c.r*c.a*rad:c.l}
+function gradient(p,cfg){
+ const c=catalog[p.id],h=heights(p,cfg);
+ return 100*(h[1]-h[0])/(c.r?(c.r-(c.g||0)/2)*c.a*rad:c.l)
+}
+const adjustable=c=>!c.w&&!c.cross&&!c.branch&&!c.px;
+function profileChain(first,parts,count){
+ const out=[first],seen=new Set(out);
+ while(out.length<count){
+  const tail=out.at(-1),c=catalog[tail.id],q=lane(tail,c.r,c.a,c.l,0).at(-1);
+  const next=parts.filter(p=>!seen.has(p)&&adjustable(catalog[p.id])&&compatible({p:tail,c},{p,c:catalog[p.id]})&&
+   (c.g||0)===(catalog[p.id].g||0)&&dist(q,p)<1e-6&&Math.abs(diff(p.a,q.a))<1e-7);
+  if(next.length!==1)break;
+  out.push(next[0]);seen.add(next[0])
+ }
+ return out
+}
+function distribute(pieces,a,b){
+ const len=pieces.reduce((v,p)=>v+runLength(catalog[p.id]),0);
+ let x=0;
+ for(const p of pieces){
+  p.h0=a+(b-a)*x/len;x+=runLength(catalog[p.id]);p.h1=a+(b-a)*x/len
+ }
+ return len
+}
+// Constant-radius rigid car body. The bogie centres form a chord of the centreline circle.
+function envelope(R,f){
+ const half=f.width/2;
+ if(!R)return {inside:half,outside:half};
+ if(R<=f.bogies/2)return {inside:Infinity,outside:Infinity};
+ const chord=Math.sqrt(R*R-(f.bogies/2)**2);
+ return {inside:R-chord+half,outside:Math.hypot(chord+half,f.length/2)-R}
+}
+function extent(c,p,i,f){
+ let R=0,side=0;
+ if(c.r){side=p.sign;R=c.r+(c.g?side*(i===0?1:-1)*c.g/2:0)}
+ if(c.branch&&i===1){side=c.branch;R=c.br||541}
+ const {inside,outside}=envelope(R,f);
+ const safe=v=>Number.isFinite(v)?v+f.margin:f.width/2+f.margin;
+ return {R,inside,outside,pos:safe(side===1?inside:outside),neg:safe(side===-1?inside:outside)}
+}
+function trackSamples(g,cfg){
+ const h=heights(g.p,cfg),out=[];
+ g.paths.forEach((path,i)=>{
+  if(g.c.px&&i>=2)return;
+  const span=extent(g.c,g.p,i,cfg);
+  for(let k=1;k<path.length;k++){
+   const a=path[k-1],b=path[k],steps=Math.ceil(dist(a,b)/5);
+   for(let j=0;j<=steps;j++){
+    if(j===0&&k>1)continue;
+    const t=j/steps,u=(k-1+t)/(path.length-1);
+    out.push({x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y),a:a.a+t*(b.a-a.a),h:h[0]+u*(h[1]-h[0]),span,g})
+   }
+  }
+ });
+ return out
+}
+function boxGap(p,g){
+ const v=local(g.p,p),c=g.c,x=Math.abs(v.x),y=Math.abs(v.y);
+ const w=c.w/2,d=c.d/2;
+ const dx=Math.max(0,x-w),dy=Math.max(0,y-d);
+ return Math.hypot(dx,dy)
+}
+function engCheck(s,report){
+ const f=config(s),alerts=[],ids=new Map(report.parts.map((g,i)=>[g,i])),found=new Map();
+ function risk(g,kind,msg,v,other=null,score=0){
+  const key=kind+':'+(other?[ids.get(g),ids.get(other)].sort().join('/'):ids.get(g));
+  if(!found.has(key)||score<found.get(key).score)found.set(key,{g,other,kind,msg,v,score})
+ }
+ const fmt=x=>Number(x.toFixed(3)),boxes=report.parts.filter(g=>g.box);
+ for(const [a,b] of report.steps)risk(a.g,'接头高差','两端相差 '+fmt(Math.abs(a.h-b.h))+' mm',a,b.g);
+ const bins=new Map(),size=100,bin=(x,y)=>x+'|'+y;
+ const all=[];
+ for(const g of report.parts)if(!g.box){
+  const cfg=g.c,grade=gradient(g.p,f);
+  if(Math.abs(grade)>f.grade+1e-7)risk(g,'坡度过大',fmt(grade)+'% · 限值 '+f.grade+'%',g.p);
+  for(let i=0;i<g.paths.length;i++){
+   const e=extent(cfg,g.p,i,f);
+   if(e.R&&(e.R<f.minR||!Number.isFinite(e.inside)))
+    risk(g,'弯道半径','R'+fmt(e.R)+' · '+(Number.isFinite(e.inside)?'车辆下限 R'+f.minR:'转向架中心距无法形成弦'),g.paths[i][Math.floor(g.paths[i].length/2)],null,e.R);
+   if(cfg.g&&cfg.r&&i===0){
+    const gap=cfg.g-envelope(cfg.r+cfg.g/2,f).inside-envelope(cfg.r-cfg.g/2,f).outside-2*f.margin;
+    if(gap<0)risk(g,'复线会车','同件两线横向余量 '+fmt(gap)+' mm',g.p)
+   }
+  }
+  const samples=trackSamples(g,f);all.push(samples);
+  for(const q of samples){
+   const key=bin(Math.floor(q.x/size),Math.floor(q.y/size));
+   if(!bins.has(key))bins.set(key,[]);
+   bins.get(key).push(q);
+   const l=tr(q,0,q.span.pos),r=tr(q,0,-q.span.neg);
+   if([l,r].some(v=>v.x<0||v.y<0||v.x>s.W||v.y>s.H))risk(g,'车体越界','车体或预留边距越过桌边',q)
+  }
+ }
+ function nearby(x,y,range,fn){
+  for(let i=Math.floor((x-range)/size);i<=Math.floor((x+range)/size);i++)
+   for(let j=Math.floor((y-range)/size);j<=Math.floor((y+range)/size);j++)
+    for(const q of bins.get(bin(i,j))||[])fn(q)
+ }
+ for(const b of boxes){
+  const c=b.c,h=heights(b.p,f)[0],pier=c.style==='pier',gate=c.opening?(b.p.opening??c.opening):0;
+  const top=h+(b.p.bh??c.h),unknown=!c.h&&b.p.bh==null;
+  const cols=gate?[-1,1].map(k=>({p:tr(b.p,k*(c.w+gate)/4,0),c:{w:(c.w-gate)/2,d:c.d}})):[b];
+  const bound=Math.hypot(c.w,c.d)/2+f.length/2+f.width+f.margin;
+  nearby(b.p.x,b.p.y,bound,q=>{
+   const g=q.g,below=top<=q.h-(g.p.deck??f.deck)+1e-6;
+   if(below&&!unknown&&(pier||top+f.margin<=q.h-(g.p.deck??f.deck)+1e-6)||q.h+f.height+f.margin<h)return;
+   const v=local(q,b.p),r=v.y>=0?q.span.pos:q.span.neg;
+   const deck=g.p.deck??f.deck;
+   if(q.h>h+f.height+f.margin&&!pier&&boxGap(q,b)<13){
+    if(unknown)risk(b,'缺少高度','建筑位于上层线路下，请填写实际高度',q,g);
+    else if(q.h-deck<top+f.margin)risk(b,'桥下建筑','梁底与建筑顶间距 '+fmt(q.h-deck-top)+' mm',q,g);
+    return
+   }
+   // Side distances use the closest point on each oriented solid, not its centre.
+   for(const col of cols){
+    const uv=local(col.p,q),closest=tr(col.p,Math.max(-col.c.w/2,Math.min(uv.x,col.c.w/2)),Math.max(-col.c.d/2,Math.min(uv.y,col.c.d/2)));
+    const side=local(q,closest).y,allow=side>0?q.span.pos:side<0?q.span.neg:r;
+    const gap=dist(q,closest)-allow;
+    if(gap< -1e-6)risk(b,pier?'桥墩侵限':q.span.R?'弯道侵限':'建筑侵限','横向余量 '+fmt(gap)+' mm · 已含安全边距',q,g,gap)
+   }
+   if(gate&&boxGap(q,b)<r&&q.h<top&&top-q.h<f.height+f.margin)
+    risk(b,'门架净高','梁底净高 '+fmt(top-q.h)+' mm · 需 '+fmt(f.height+f.margin)+' mm',q,g,top-q.h)
+  })
+ }
+ const adjacent=new Map(report.parts.map(g=>[g,new Set()]));
+ for(const port of report.ports)if(port.peer)adjacent.get(port.g).add(port.peer.g);
+ // Opposing rails sampled at <=5 mm. Distinguish near-parallel neighbours and flyovers.
+ for(const samples of all)for(const q of samples){
+  const g=q.g;
+  nearby(q.x,q.y,Math.max(45,2*Math.max(q.span.pos,q.span.neg)),v=>{
+   const b=v.g;
+   if(ids.get(g)>=ids.get(b)||adjacent.get(g).has(b))return;
+   const x=v.x-q.x,y=v.y-q.y;
+   if(x*x+y*y>Math.max(45,q.span.pos+q.span.neg+v.span.pos+v.span.neg)**2)return;
+   const dz=Math.abs(v.h-q.h),d=Math.hypot(x,y),theta=Math.abs(sin(q.a-v.a));
+   const high=v.h>q.h?b:g,deck=high.p.deck??f.deck;
+   if(dz>1e-5||b.p.z!==g.p.z){
+    if(d<f.width+f.margin&&dz-deck+1e-6<f.height+f.margin){
+     const clearance=dz-deck;
+     risk(high,'桥下净空','净高 '+fmt(clearance)+' mm · 需 '+fmt(f.height+f.margin)+' mm',q,high===b?g:b,clearance)
+    }
+    return
+   }
+   if(theta>.2){
+    if(d<3.6)risk(g,'同层交叉','轨道相交，请使用交叉轨或调整标高',q,b);
+    return
+   }
+   if(!d){risk(g,'线路重叠','中心线重合，请核对零件位置',q,b);return}
+   if(Math.abs(x*cos(q.a)+y*sin(q.a))>2.6||Math.abs(x*cos(v.a)+y*sin(v.a))>2.6)return;
+   const need=(local(q,v).y>0?q.span.pos:q.span.neg)+(local(v,q).y>0?v.span.pos:v.span.neg);
+   if(d<need-1e-6)risk(g,q.span.R||v.span.R?'弯道会车':'直线会车','两线横向余量 '+fmt(d-need)+' mm',q,b,d-need)
+  })
+ }
+ alerts.push(...found.values());return alerts
+}
+
+
+// Find a minimum-piece exact cover in tenths of mm. Binary bundles for limited stock.
+function cover(mm,pool,available=null){
+ if(Math.abs(mm)<1e-7)return [];
+ const n=Math.round(mm*10);
+ if(n<1||n>1000000||Math.abs(n-mm*10)>1e-5)return null;
+ const dp=new Int32Array(n+1);dp.fill(1e8);dp[0]=0;
+ const choice=new Int32Array(n+1),items=[],lengths=new Set();
+ for(const c of pool){
+  const v=Math.round(c.l*10);
+  if(!v||v>n||Math.abs(v-c.l*10)>1e-7)continue;
+  if(!available){
+   if(lengths.has(v))continue;
+   lengths.add(v);items.push({c,v,k:1});
+  }else{
+   let count=Math.min(available[c.id]||0,Math.floor(n/v));
+   for(let m=1;count;m*=2){const k=Math.min(m,count);items.push({c,k,v:v*k});count-=k}
+  }
+ }
+ if(items.length*n>45000000&&available)return null;
+ const used=[];
+ items.forEach(({v,k},i)=>{
+  const mask=available?new Uint8Array(Math.ceil((n+1)/8)):null;
+  if(mask)used.push(mask);
+  for(let j=available?n:v;available?j>=v:j<=n;j+=available?-1:1){
+   if(dp[j]>dp[j-v]+k){
+    dp[j]=dp[j-v]+k;choice[j]=i;
+    if(mask)mask[j>>3]|=1<<(j%8);
+   }
+  }
+ });
+ if(dp[n]>1000)return null;
+ const r=[];let j=n,i=items.length-1;
+ while(j){
+  if(available){while(i>=0&&!(used[i][j>>3]&(1<<(j%8))))i--;if(i<0)return null}
+  const bundle=items[available?i--:choice[j]];j-=bundle.v;
+  for(let k=0;k<bundle.k;k++)r.push(bundle.c)
+ }
+ return r
+}
+function suggestFill(a,b,s,stock={},only=false){
+ const fail=reason=>({reason,items:[]});
+ if(!a?.g||!b?.g||a===b||a.peer||b.peer)return fail('请选择两个不同的红色开口。');
+ if(!sameSystem(a.g,b.g))return fail('两端轨道系统不同，需先安排过渡轨。');
+ const f=config(s),m=measure(a,b),dz=b.h-a.h;
+ if(m.d<1e-7)return fail('端口位置相同，请检查方向与标高。');
+ // Filling one lane between double track sections is allowed. A second lane is independent.
+ const z=a.g.p.z,available=Object.assign(Object.create(null),stock);
+ for(const p of s.items)available[p.id]=Math.max(0,(available[p.id]||0)-1);
+ const all=Object.values(catalog).filter(c=>sameSystem(a.g,{c})&&!c.g&&!c.branch&&!c.cross&&!c.special&&!c.w&&!c.bridge&&!c.approx&&(!c.high||z)&&!/供电|触点|解钩/.test(c.name));
+ const style=c=>c.id===a.g.c.id?0:c.src===a.g.c.src&&c.high===a.g.c.high?1:c.high?3:2;
+ all.sort((c,d)=>style(c)-style(d));
+ const straight=all.filter(c=>c.l),angle=diff(b.a+180,a.a);
+ function build(steps){
+  if(!steps?.length||s.items.length+steps.length>15000)return null;
+  let v=a;const pieces=[],used={};
+  for(const [c,sign] of steps){
+   used[c.id]=(used[c.id]||0)+1;
+   if(only&&used[c.id]>(available[c.id]||0))return null;
+   const p=item(c.id,v.x,v.y,mod(v.a,360),z,sign||1);
+   pieces.push(p);v=lane(p,c.r,c.a,c.l,0).at(-1)
+  }
+  if(dist(v,b)>1e-6||Math.abs(diff(v.a,b.a+180))>1e-6)return null;
+  const len=distribute(pieces,a.h,b.h);
+  const need=Object.keys(used).reduce((t,id)=>t+Math.max(0,used[id]-(available[id]||0)),0);
+  return {items:pieces,used,need,len,grade:100*dz/len,error:dist(v,b)}
+ }
+ if(m.x>0&&Math.abs(m.y)<1e-7&&Math.abs(angle)<1e-7){
+  const choices=cover(m.x,straight,available)||(!only&&cover(m.x,straight));
+  const exact=choices&&build(choices.map(c=>[c,1]));
+  if(exact)return exact;
+  return fail(only?'可用库存不足，请取消库存限制或更换两个开口。':'固定直轨无法精确补齐此距离，保留原间隙。')
+ }
+ const options=[];
+ for(const c of all.filter(c=>c.r&&(!only||available[c.id]))){
+  // One circular arc (or equal-radius chain) with tangent leads, or a pair of reverse arcs.
+  for(const sign of [-1,1]){
+   const theta=sign*c.a,step=c.r*sin(c.a),offset=sign*c.r*(1-cos(c.a));
+   if(Math.abs(angle)<1e-7&&Math.abs(m.y-2*offset)<1e-6){
+    const rest=cover(m.x-2*step,straight,only?available:null);
+    if(rest)options.push(build([[c,sign],[c,-sign],...rest.map(t=>[t,1])]))
+   }
+   const count=Math.round(Math.abs(angle)/c.a);
+   if(!count||count>32||Math.abs(diff(count*theta,angle))>1e-7)continue;
+   const turn=theta*count,tailY=m.y-sign*c.r*(1-cos(turn));
+   const after=Math.abs(sin(turn))<1e-8?0:tailY/sin(turn);
+   const before=m.x-c.r*sin(Math.abs(turn))-after*cos(turn);
+   const lead=cover(before,straight,only?available:null),end=cover(after,straight,only?available:null);
+   if(lead&&end)options.push(build([...lead.map(t=>[t,1]),...Array(count).fill([c,sign]),...end.map(t=>[t,1])]))
+  }
+ }
+ return options.filter(Boolean).sort((a,b)=>a.need-b.need||a.items.length-b.items.length)[0]||
+ fail('未找到精确解。支持同轴直线、同半径弧段加直线及对称反弯，请调整端点或手动插入过渡段。')
+}
+
+// Editing tools, used by the canvas toolbar and the inspector.
+let outlines=false,favoriteOnly=false,stockOnly=false,focusRisk=null;
+const vehicleRanges={upper:[1,500],deck:[0,100],grade:[.1,30],length:[10,500],width:[5,80],height:[5,150],bogies:[2,450],minR:[10,5000],margin:[0,30]};
+function validateSettings(obj={}){
+ const f={};
+ for(const id of Object.keys(vehicleRanges)){
+  const [min,max]=vehicleRanges[id],v=obj[id]??defaults[id];
+  if(!Number.isFinite(v)||v<min||v>max)throw Error('参数超出范围');
+  f[id]=v
+ }
+ if(f.bogies>=f.length||f.deck>=f.upper)throw Error('转向架中心距必须小于车长，梁厚必须小于高架标高。');
+ return f
+}
+function settingsDialog(){
+ const f=config(s);
+ const field=(id,label)=>number(id,label,f[id],...vehicleRanges[id]);
+ modal('工程参数',`<p class="sub">当前方案共用一组车辆尺寸。长度、标高和余量均以毫米计。示例值可改成实测值。</p>
+ <div class="row"><b>车辆限界</b><div class="grow"></div><button id="shortCar">通勤车示例</button><button id="longCar">长车示例</button></div>
+ <div class="params">${field('length','车体全长')}${field('bogies','转向架中心距')}${field('width','车体宽度')}${field('height','轨面以上总高')}${field('minR','最小通过半径')}${field('margin','每侧安全余量')}</div>
+ <h3>线路与桥梁</h3><div class="params">${field('upper','高架默认轨面标高')}${field('deck','轨面至梁底厚度')}${field('grade','允许坡度 %')}${number('joint','试跑容差 mm',s.tol??.3,0,1)}</div>
+ <p class="help" id="sample"></p>
+ <p class="sub">车辆按刚性矩形和双转向架计算。请把受电弓计入总高。标高相对于地面轨顶。调低试跑容差不会改变零件尺寸。</p>
+ <button class="primary" id="applyRules">应用并检查</button> <span class="bad" id="paramError"></span>`);
+ function read(){return validateSettings(Object.fromEntries(Object.keys(vehicleRanges).map(id=>[id,+$(id).value])))}
+ function updateSample(){
+  try{
+   const v=read(),e=envelope(v.minR,v);
+   $('sample').textContent='所需净高 '+mm(v.height+v.margin)+'　高架默认净高 '+mm(v.upper-v.deck)+'　升到高架至少需 '+mm(100*v.upper/v.grade)+' 水平距离。'+(Number.isFinite(e.inside)?' 在 R'+v.minR+' 上，内侧与外侧需分别预留 '+mm(e.inside+v.margin)+' 和 '+mm(e.outside+v.margin)+'。':' 当前半径不能容纳两转向架。')
+  }catch(e){$('sample').textContent=e.message}
+ }
+ const use=p=>{for(const id of ['length','width','height','bogies','minR','margin'])$(id).value=p[id];updateSample()};
+ $('shortCar').onclick=()=>use(defaults);
+ $('longCar').onclick=()=>use({length:166,width:21,height:35,bogies:110,margin:2,minR:315});
+ dlg.querySelectorAll('input').forEach(b=>b.oninput=updateSample);updateSample();
+ $('applyRules').onclick=()=>{
+  if(!valid())return;
+  try{const settings=read(),tol=+$('joint').value;dlg.close();mode('pick');edit(()=>Object.assign(s,{settings,tol}));diagnostics()}
+  catch(e){if($('paramError'))$('paramError').textContent=e.message}
+ }
+}
+function heightDialog(p){
+ const c=catalog[p.id],cfg=config(s),[a,b]=heights(p,cfg);
+ const box=!!c.w,slope=adjustable(c),gate=!!c.opening;
+ modal(esc(c.name)+' · '+(box?'立面尺寸':'轨面与坡度'),`<p class="sub">地面轨顶为 0 mm，图层控制显示。设定标高后按实际输入值检查。</p>
+ <div class="params">${number('startH',box?'底部标高 mm':'起端轨面 mm',a,-500,2000)}
+ ${box?number('buildingH',gate?'梁底距底座 mm':'实物高度 mm',p.bh??(c.h||''),.1,2000):number('beam','轨面至梁底 mm',p.deck??cfg.deck,0,100)}
+ ${slope?number('endH','末端轨面 mm',b,-500,2000)+number('runCount','连续分配件数',1,1,500):''}
+ ${gate?number('gate','门架内净宽 mm',p.opening??c.opening,1,c.w-1):''}</div>
+ <div class="help" id="slopeRead"></div><p class="sub">${slope?'从当前件起沿铺设方向分配总高差。遇到岔口、反向铺设、间隙或换层会停下。平面按标称轨长计算，坡面实长和变坡缓和段请另行复核。':gate?'门架开口沿底板长边方向，旋转桥墩即可改变通车方向。':box?'未知高度需要按实物填写。':'道岔与交叉轨按水平段处理。'}</p>
+ <button id="applyH" class="primary">应用标高</button> <button id="resetH">恢复默认</button>`);
+ if(slope)$('runCount').step=1;
+ let chain;
+ function previewProfile(){
+  const n=slope?Math.max(1,Math.min(500,+$('runCount').value)):1;
+  chain=profileChain(p,s.items,n);
+  const h=+$('startH').value;
+  if(box){$('slopeRead').textContent='顶部或梁底标高 '+mm(h+Number($('buildingH').value));return}
+  const end=slope?+$('endH').value:h;
+  const len=chain.reduce((t,x)=>t+runLength(catalog[x.id]),0);
+  const ratio=Math.max(...chain.map(p=>{const c=catalog[p.id];return c.r?c.r/(c.r-(c.g||0)/2):1}));
+  const pct=(end-h)/len*100*ratio;
+  const need=Math.abs(end-h)*100/cfg.grade*ratio;
+  $('slopeRead').innerHTML=`${chain.length} 件 · 水平长度 ${mm(len)} · <b class="${Math.abs(pct)>cfg.grade?'bad':''}">${ratio>1?"内线最大":""}坡度 ${fmt(pct,3)}%</b>　最少需要 ${mm(need)}<br>起端梁底 ${mm(h-$('beam').value)} → 末端梁底 ${mm(end-$('beam').value)}${chain.length<n?'<p class="bad">可用连续段不足，请减少件数。</p>':''}`;
+  $('applyH').disabled=chain.length<n
+ }
+ dlg.querySelectorAll('input').forEach(b=>b.oninput=previewProfile);previewProfile();
+ $('resetH').onclick=()=>{dlg.close();edit(()=>{for(const k of ['h0','h1','bh','opening','deck'])delete p[k]})};
+ $('applyH').onclick=()=>{
+  if(!valid())return;
+  const h=+$('startH').value;
+  edit(()=>{
+   if(box){p.h0=h;p.bh=+$('buildingH').value;if(gate)p.opening=+$('gate').value}
+   else{
+    distribute(chain,h,slope?+$('endH').value:h);
+    for(const x of chain)x.deck=+$('beam').value
+   }
+  });dlg.close()
+ }
+}
+function focusPart(g,v){
+ mode('pick');chosen=g.p;level=g.p.z;$('layer').value=level;
+ const k=Math.min(5,Math.max(scale,Math.min(ww,hh)/240));
+ focusRisk={x:v.x,y:v.y};center(focusRisk,k);inspect()
+}
+function diagnostics(){
+ const r=report,rows=[];
+ for(const a of r.alerts)rows.push({...a,group:'工程'});
+ for(const g of r.off)rows.push({kind:'出界',msg:'结构或道床超出桌面',v:g.p,g,group:'工程'});
+ for(const {a,b,d} of r.residuals)rows.push({g:a.g,v:a,kind:'微差',msg:mm(d)+' · 容差内，未拉伸',group:'接缝'});
+ for(const a of r.open)rows.push({v:a,g:a.g,kind:'开口',msg:'X '+fmt(a.x,2)+'　Y '+fmt(a.y,2)+'　轨面 '+mm(a.h),group:'接缝'});
+ modal('线路检查',`<div class="row"><select id="reportGroup"><option>全部</option><option>工程</option><option>接缝</option></select><div class="grow"></div><button id="modifyRules">工程参数</button><button id="jumpFill">自动补轨</button></div>
+ <p>${r.loops.length} 条环线　${r.open.length} 个开口　${r.residuals.length} 处微差　${r.alerts.length+r.off.length} 项工程提示</p>
+ <div id="records"></div><p class="sub">点击定位可编辑零件。按标称几何与车辆参数估算，路径间隔最多 5 mm 采样。未覆盖缓和曲线、异形车体和所有道岔干涉，施工前需实测。</p>`);
+ const list=$('records');
+ function render(){
+  const group=$('reportGroup').value;
+  list.innerHTML=rows.map((a,i)=>group==='全部'||group===a.group?`<div class="finding"><div class="grow"><b class="${a.group==='工程'?'bad':''}">${a.kind}</b>　${esc(a.g.c.name)}${a.other?' × '+esc(a.other.c.name):''}<br><small>${a.msg}</small></div>${a.other?`<button data-second="${i}">另一件</button>`:''}<button data-row="${i}">定位</button></div>`:'').join('')||'<p>当前筛选下没有提示。</p>'
+ }
+ $('reportGroup').onchange=render;render();
+ list.onclick=e=>{
+  const i=e.target.dataset.row??e.target.dataset.second;if(i==null)return;
+  const a=rows[i];dlg.close();focusPart(e.target.dataset.second?a.other:a.g,a.v);
+  toast(a.kind+' · '+a.msg,4800)
+ };
+ $('modifyRules').onclick=settingsDialog;
+ $('jumpFill').onclick=()=>{dlg.close();mode('fill')}
+}
+function fillPanel(el){
+ if(!anchor||!measureEnd){
+  el.innerHTML=`<b>自动补轨</b><span class="grow">${!report.open.length?'当前没有开口。可先删除一段轨道，或打开补轨练习。':!anchor?'点击一个红色开口作为起点，再点另一个作为终点。':'已选起点，请点第二个红色开口。'}</span>${report.open.length?'<button class="primary" id="pickPorts">开口列表</button>':''}<button id="exampleFill">补轨练习</button><button id="cancelFill">退出</button>`;
+  if($('pickPorts'))$('pickPorts').onclick=portPicker;
+  $('exampleFill').onclick=()=>{remember(snapshot());const d=preset('bench');d.custom=s.custom;solo=false;$('solo').classList.remove('on');install(d);resize(true);mode('fill');toast('点击左上方相向的两个红点，补上 140 mm 缺口。')};
+  $('cancelFill').onclick=()=>mode('pick');return
+ }
+ const a=anchor,b=measureEnd,plan=suggestFill(a,b,s,stock,stockOnly);
+ const m=measure(a,b),ok=plan.items.length>0;
+ const msg=ok?Object.entries(plan.used).map(([id,n])=>esc(catalog[id].name)+' × '+n).join(' ＋ '):plan.reason;
+ el.innerHTML=`<div class="grow"><b>${msg}</b><br><small>${ok?'总长 '+mm(plan.len)+' · 坡度 '+fmt(plan.grade,3)+'% · 还缺 '+plan.need+' 件':'纵向 '+mm(m.x)+' · 横偏 '+mm(m.y)+' · 角差 '+fmt(m.a)+'°'}</small></div><label><input type="checkbox" id="onlyStock" ${stockOnly?'checked':''}> 仅剩余库存</label> <button id="resetFill">重选</button>${ok?'<button id="doFill" class="primary">铺入 '+plan.items.length+' 件</button>':''}`;
+ fillPreview=plan.items;
+ $('onlyStock').onchange=()=>{stockOnly=$('onlyStock').checked;inspect();draw()};
+ $('resetFill').onclick=()=>mode('fill');
+ if(ok)$('doFill').onclick=()=>{
+  mode('pick');edit(()=>s.items.push(...plan.items));toast('已铺入 '+plan.items.length+' 件。'+(report.alerts.length?'请查看工程提示。':'可用撤销还原。'))
+ }
+}
+function decorateSelection(c,p,el){
+ const cfg=config(s);
+ if(p){
+  const button=document.createElement('button');button.className='emphasis';
+  const [a,b]=heights(p,cfg);
+  button.textContent=c.w?(c.style==='pier'?'桥墩尺寸':'高度'):'坡度 '+fmt(gradient(p,cfg),2)+'% · '+fmt(a,2)+' → '+fmt(b,2)+' mm';
+  button.onclick=()=>heightDialog(p);el.insertBefore(button,el.querySelector('#rot'));
+  if(c.r){
+   const R=c.r-(c.g||0)/2,e=envelope(R,cfg);
+   const out=document.createElement('small');out.textContent=Number.isFinite(e.inside)?'R'+R+' 内侧需 '+mm(e.inside+cfg.margin)+' · 外侧需 '+mm(e.outside+cfg.margin):'半径无法容纳当前转向架间距';el.appendChild(out)
+  }
+ }
+ const fav=document.createElement('button');fav.textContent=favorites.has(c.id)?'★ 已收藏':'☆ 收藏';
+ fav.onclick=()=>{if(favorites.has(c.id))favorites.delete(c.id);else favorites.add(c.id);persist();library();inspect()};
+ el.appendChild(fav)
+}
+function overlay(u,parts){
+ if(outlines){
+  const cfg=config(s);
+  for(const g of parts)g.paths.forEach((pts,i)=>{
+   const e=extent(g.c,g.p,i,cfg);
+   const poly=[...pts.map(v=>tr(v,0,e.pos)),...pts.map(v=>tr(v,0,-e.neg)).reverse()];
+   ctx.beginPath();for(const p of poly)ctx.lineTo(p.x,p.y);
+   ctx.closePath();ctx.fillStyle='#876aec25';ctx.fill();
+   ctx.lineWidth=u;ctx.strokeStyle='#7e61c6aa';ctx.stroke()
+  })
+ }
+ for(const it of fillPreview)for(const pts of geometry(it).paths){path(pts,'#13af79',Math.max(8,4*u));path(pts,'white',u,[4*u,4*u])}
+ if(tool==='fill')for(const q of report.open)if(show(q.g)){
+  dot(q,6*u,'#cb4829');dot(q,2.5*u,'white')
+ }
+ for(const a of report.alerts)if(show(a.g)&&tool!=='fill'){
+  const v=a.v;ctx.beginPath();ctx.moveTo(v.x,v.y-8*u);ctx.lineTo(v.x+7*u,v.y+5*u);ctx.lineTo(v.x-7*u,v.y+5*u);ctx.closePath();ctx.fillStyle='#e79c22';ctx.fill();ctx.strokeStyle='#8d4e0a';ctx.lineWidth=u;ctx.stroke()
+ }
+ if(focusRisk){
+  ctx.beginPath();ctx.arc(focusRisk.x,focusRisk.y,17*u,0,2*Math.PI);
+  ctx.strokeStyle='#c24624';ctx.lineWidth=2*u;ctx.stroke()
+ }
+}
+
+
+// Pick endpoints by name or position when several ports coincide on screen.
+function portPicker(){
+ const ports=report.open.filter(q=>show(q.g)&&q!==anchor&&(!anchor||sameSystem(q.g,anchor.g)));
+ if(anchor)ports.sort((a,b)=>dist(a,anchor)-dist(b,anchor));
+ const describe=q=>esc(q.g.c.name)+' · '+esc(q.g.c.brand)+'　X '+fmt(q.x,2)+'　Y '+fmt(q.y,2)+'　标高 '+mm(q.h)+'　朝向 '+fmt(mod(q.a,360),2)+'°';
+ modal(anchor?'选择终点':'选择起点',`${anchor?'<p class="help">起点　'+describe(anchor)+'</p><p>同系统开口按距离从近到远排列。</p>':''}
+ <div class="row"><input id="filterPorts" class="grow" type="search" placeholder="按型号或坐标筛选"><small id="portTotal"></small></div><div id="records"></div>`);
+ const list=$('records');
+ function refresh(){
+  const q=$('filterPorts').value.trim().toLowerCase();
+  let total=0;
+  list.innerHTML=ports.map((v,i)=>{
+   const label=describe(v);
+   if(q&&!label.toLowerCase().includes(q))return '';
+   if(++total>250)return '';
+   const m=anchor&&measure(anchor,v);
+   const info=m?'<b>间距 '+mm(m.d)+'</b>　横偏 '+mm(m.y)+'　角差 '+fmt(m.a,2)+'°<br>':'';
+   return `<div class="finding"><div class="grow">${info}${label}</div><button data-port="${i}">${anchor?'预览':'选起点'}</button></div>`
+  }).join('')||'<p>没有匹配的开口。请更换起点或调整图层。</p>';
+  $('portTotal').textContent=total+(total>250?' 个，显示前 250 个':' 个开口')
+ }
+ $('filterPorts').oninput=refresh;refresh();
+ list.onclick=e=>{
+  const q=ports[e.target.dataset.port];if(!q)return;
+  if(!anchor){anchor=q;inspect();draw();portPicker();return}
+  measureEnd=q;dlg.close();inspect();
+  const k=Math.min(5,Math.min(ww/(Math.abs(q.x-anchor.x)+140),hh/(Math.abs(q.y-anchor.y)+140))*.8);
+  center({x:(anchor.x+q.x)/2,y:(anchor.y+q.y)/2},k)
+ }
 }
 
 
@@ -498,6 +1062,7 @@ const fmt=(n,d=4)=>Number(n.toFixed(d))+'', mm=n=>fmt(n)+' mm';
 let s=preset('high'),stock={},report,chosen=null,kind='全部',tool='pick',addID='',anchor=null,measureEnd=null,ghost=null;
 let scale=1,fitScale=1,dx=0,dy=0,ww,hh,dpr,drag=null,grid=true,snap=true,solo=false,labels=false,level=0,sign=1,angle=0;
 let playing=false,distance=0,previous=0,handle=0,toastTimer;
+let fillPreview=[],favorites=new Set(),inStockOnly=false;
 const undo=[],redo=[],baseIDs=new Set(Object.keys(catalog));
 function toast(t,timeout=2800){
  clearTimeout(toastTimer);$('tip').textContent=t;$('tip').hidden=false;
@@ -509,7 +1074,7 @@ function resize(fit=false){
  const oldW=ww,oldH=hh;
  if(!ww||!hh)fit=true;
  const rect=cv.getBoundingClientRect();ww=rect.width;hh=rect.height;dpr=Math.min(devicePixelRatio||1,2);
- cv.width=ww*dpr;cv.height=hh*dpr;fitScale=Math.max(.00001,Math.min(Math.max(1,ww-86)/s.W,Math.max(1,hh-140)/s.H));
+ cv.width=ww*dpr;cv.height=hh*dpr;fitScale=Math.max(.00001,Math.min(Math.max(1,ww-86)/s.W,Math.max(hh*.55,hh-140)/s.H));
  if(fit){scale=fitScale;dx=(ww-s.W*scale)/2;dy=(hh-s.H*scale)/2+8}else{dx+=(ww-oldW)/2;dy+=(hh-oldH)/2}
  draw();
 }
@@ -533,7 +1098,12 @@ function building(g){
  const {c,p}=g,{w,d,style}=c;
  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a*rad);ctx.translate(-w/2,-d/2);
  rectangle(0,0,w,d,'#dfe4d9');
- if(style==='road'){
+ if(style==='pier'){
+  const gate=c.opening?(p.opening??c.opening):0;
+  rectangle(0,0,w,d,'#d0d0c7');
+  if(gate){rectangle((w-gate)/2,0,gate,d,'#a5bbc7');rectangle((w-gate)/2,2,gate,d-4,'#f7f7ec')}
+  for(const x of [0,(w+gate)/2])rectangle(x,0,(w-gate)/2,d,'#6c7774');
+ }else if(style==='road'){
   rectangle(0,4,w,d-8,'#9ca8a8');path([{x:0,y:d/2},{x:w,y:d/2}],'white',1.8,[10,9]);
   for(let i=0;i<3;i++)rectangle(w*.8+5*i,7,2,d-14,'#e7eced');
  }else if(style==='platform'||style==='display'){
@@ -615,7 +1185,7 @@ function draw(){
    rectangle(v.x-tw/2,v.y-30*u,tw,18*u,sel?'#ab4615':'#224840de');caption(v.x,v.y-21*u,txt,'white')
   }
  }
- if(!drag?.moving)for(const v of report.open)if(show(v.g)){dot(v,4*u,'#cf5131');dot(v,2*u,'white')}
+ overlay(u,parts); if(!drag?.moving)for(const v of report.open)if(show(v.g)){dot(v,4*u,'#cf5131');dot(v,2*u,'white')}
  for(const r of report.residuals)if(show(r.a.g))dot(r.a,4*u,'#ec9c18');
  if(anchor){dot(anchor,5*u,'#943ab1');if(measureEnd){path([anchor,measureEnd],'#943ab1',2*u,[4*u,3*u]);dot(measureEnd,5*u,'#943ab1')}}
  $('meter').textContent=Math.round(scale/fitScale*100)+'%';
@@ -633,19 +1203,26 @@ function play(v){
 
 function source(c){return sources[c.src]?`<a target="_blank" rel="noopener" href="${sources[c.src]}">规格来源 ↗</a>`:'自定尺寸'}
 function icon(c){
- const svg= c.w?'<rect x="9" y="11" width="32" height="19" rx="1" fill="#c6d1c3"/><path d="M8 13L24 5L41 13V21H8Z" fill="#bc795a"/><path d="M14 25H35" stroke="#466e64" stroke-width="4" stroke-dasharray="5 3"/>':
+ const svg= c.style==='pier'?'<path fill="#687975" d="M5 9H45V15H41V31H34V15H16V31H9V15H5Z"/>':
+ c.bridge?'<path d="M3 25H47M4 25L14 10L25 25L36 10L46 25M14 10H36" fill="none" stroke="#ae6438" stroke-width="3"/>':
+ c.cross?'<path d="M3 28L47 8M3 8L47 28" fill="none" stroke="#0c7163" stroke-width="3"/>':c.w?'<rect x="9" y="11" width="32" height="19" rx="1" fill="#c6d1c3"/><path d="M8 13L24 5L41 13V21H8Z" fill="#bc795a"/><path d="M14 25H35" stroke="#466e64" stroke-width="4" stroke-dasharray="5 3"/>':
  '<path d="'+(c.r?'M5 29Q14 6 44 6':'M4 18H46')+(c.g?(c.r?' M16 32Q24 17 45 17':' M4 28H46'):'')+(c.branch?' M4 18Q26 18 46 5':c.px?' M4 18L46 28 M4 28L46 18':'')+'" fill="none" stroke="'+(c.brand===K?'#26669d':'#0c7163')+'" stroke-width="4"/>';
  return '<svg width="49" height="36" viewBox="0 0 50 36">'+svg+'</svg>';
 }
 function library(){
  const q=$('search').value.trim().toLowerCase(),brand=$('brand').value;
- const matches=Object.values(catalog).filter(c=>(!q||[c.name,c.id,c.sku,c.brand,info(c)].join(' ').toLowerCase().includes(q))&&(!brand||brand===c.brand||brand==='自定义'&&c.custom)&&(kind==='全部'||kind===category(c)));
+ const matches=Object.values(catalog).filter(c=>(!favoriteOnly||favorites.has(c.id))&&(!inStockOnly||stock[c.id]>0)&&(!q||[c.name,c.id,c.sku,c.brand,info(c)].join(' ').toLowerCase().includes(q))&&(!brand||brand===c.brand||brand==='自定义'&&c.custom)&&(kind==='全部'||kind===category(c)||kind==='桥梁'&&(c.bridge||c.high||c.style==='pier')||kind==='实测'&&c.custom));
  $('total').textContent=matches.length+' / '+Object.keys(catalog).length;
- $('tabs').innerHTML=['全部','直轨','弯轨','复线','道岔','场景'].map(k=>`<button class="${k===kind?'on':''}">${k}</button>`).join('');
- $('list').innerHTML=matches.map(c=>`<button class="card ${addID===c.id?'on':''}" data-id="${esc(c.id)}">${icon(c)}<span><b>${esc(c.name)}</b><small>${esc(c.brand)} ${esc(c.sku||'')}<br>${info(c)}</small></span></button>`).join('')||'没有匹配项';
+ $('tabs').innerHTML=['全部','直轨','弯轨','复线','道岔','场景','桥梁','实测'].map(k=>`<button class="${k===kind?'on':''}">${k}</button>`).join('');
+ $('list').innerHTML=matches.map(c=>`<button class="card ${addID===c.id?'on':''}" data-id="${esc(c.id)}">${icon(c)}<span><b>${favorites.has(c.id)?'★ ':''}${esc(c.name)}</b><small>${esc(c.brand)} ${esc(c.sku||'')}<br>${info(c)}</small>${stock[c.id]?'<i>库存 '+stock[c.id]+' 件</i>':''}</span></button>`).join('')||(brand==='长鸣'?'<p class="help">长鸣零件待实测。点下方「添加实测零件」输入实物长度或半径，即可在此使用。</p>':'<p class="help">暂无匹配项，请重置筛选或添加实测零件。</p>');
 }
 function inspect(){
  const el=$('ins');
+ $('activeMode').textContent=({fill:'自动补轨',pick:chosen?'编辑零件':'选择与移动',ruler:'测量',add:'连续铺设'})[tool];
+ $('how').textContent=({fill:'点两个红色开口，预览后确认。',pick:'拖动零件或空白区域，滚轮缩放。',ruler:'依次点取起点和终点。',add:'R 旋转，F 换弯向，Esc 完成。'})[tool];
+ const cfg=config(s);
+ $('rulesHint').textContent='最小 R'+cfg.minR+' · 坡度 ≤ '+cfg.grade+'% · 净高 ≥ '+mm(cfg.height+cfg.margin);
+ if(tool==='fill'){fillPanel(el);return}
  if(tool==='ruler'){
   if(!anchor||!measureEnd){el.textContent=anchor?'再点一个端点或空白位置':'依次点击两个轨道端点。紫色虚线显示间距，按 Esc 退出。';return}
   const m=measure(anchor,measureEnd),axis=anchor.g&&measureEnd.g;
@@ -655,20 +1232,20 @@ function inspect(){
  }
  const c=catalog[addID||chosen?.id];
  if(!c){
-  el.innerHTML='<b>地面 <span style="color:#197a69">━</span>　高架 <span style="color:#23679d">━</span></b><span class="grow">从零件库选取后点画布铺设，拖动空白平移，滚轮缩放。</span><button id="calc">配轨计算</button>';
+  el.innerHTML='<b>地面 <span style="color:#197a69">━</span>　高架 <span style="color:#23679d">━</span></b><span class="grow">从左侧选件，再点击画布铺设。</span><button id="calc">配轨计算</button>';
   $('calc').onclick=calculator;return
  }
  const p=chosen;
  el.innerHTML=`<span><b>${esc(c.name)}</b>　${info(c)} <small>${esc(c.brand)} ${esc(c.sku||'')} · ${source(c)}</small></span>${p?['x','y','a'].map((v,i)=>`<label>${['X','Y','角度'][i]} <input type="number" step="any" data-field="${v}" value="${fmt(p[v],8)}"></label>`).join(''):'<small>点击放置 · 可连续铺设 · '+fmt(angle)+'°</small>'}
  <button id="rot">旋转 15°</button>${c.r?'<button id="flip">弯向 '+((p?p.sign:sign)>0?'右':'左')+'</button>':''}
  ${p?(c.px||c.branch?'<button id="switch">切换道岔</button>':'')+'<button id="copy">复制</button><button id="raise">'+(p.z?'降到地面':'升到高架')+'</button><button id="del" class="bad">删除</button>':'<button id="stop">完成</button>'}`;
- for(const b of el.querySelectorAll('input'))b.onchange=()=>{if(b.value!==''&&Math.abs(+b.value)<1e6)edit(()=>p[b.dataset.field]=+b.value);else inspect()};
+ decorateSelection(c,p,el); for(const b of el.querySelectorAll('input'))b.onchange=()=>{if(b.value!==''&&Math.abs(+b.value)<1e6)edit(()=>p[b.dataset.field]=+b.value);else inspect()};
  $('rot').onclick=()=>rotate(15);
  if($('flip'))$('flip').onclick=flip;
  if(p){
   $('copy').onclick=()=>edit(()=>{chosen={...p,x:p.x+30,y:p.y+30};s.items.push(chosen)});
   $('del').onclick=remove;
-  $('raise').onclick=()=>edit(()=>{p.z=1-p.z;level=p.z;$('layer').value=level});
+  $('raise').onclick=()=>edit(()=>{p.z=1-p.z;delete p.h0;delete p.h1;level=p.z;$('layer').value=level});
   if(!c.w&&!c.px&&!c.branch&&!c.cross){
    const more=document.createElement('button');more.textContent='连续延伸';el.appendChild(more);
    more.onclick=()=>{
@@ -678,7 +1255,7 @@ function inspect(){
      if(!valid())return;
      edit(()=>{for(let i=0;i<+$('count').value;i++){
       const end=lane(chosen,c.r,c.a,c.l,0).at(-1);
-      chosen=item(p.id,end.x,end.y,end.a,p.z,p.sign);s.items.push(chosen)
+      const h=heights(chosen,config(s))[1];chosen=item(p.id,end.x,end.y,end.a,p.z,p.sign);if(h!==(p.z?config(s).upper:0))chosen.h0=h;s.items.push(chosen)
      }});
      dlg.close()
     }
@@ -688,7 +1265,7 @@ function inspect(){
  }else $('stop').onclick=()=>mode('pick');
 }
 function mode(t,id=''){
- tool=t;addID=id;chosen=ghost=anchor=measureEnd=null;angle=0;sign=1;
+ tool=t;addID=id;fillPreview=[];focusRisk=null;$('fill').classList.toggle('on',t==='fill');chosen=ghost=anchor=measureEnd=null;angle=0;sign=1;
  $('ruler').classList.toggle('on',t==='ruler');$('pick').classList.toggle('on',t==='pick');
  cv.style.cursor=t==='pick'?'default':'crosshair';
  library();inspect();draw()
@@ -697,12 +1274,12 @@ function rotate(a){if(chosen)edit(()=>chosen.a=mod(chosen.a+a,360));else{angle=m
 function flip(){if(chosen)edit(()=>chosen.sign*=-1);else{sign*=-1;if(ghost)ghost.sign=sign;inspect();draw()}}
 function remove(){if(chosen)edit(()=>{s.items.splice(s.items.indexOf(chosen),1);chosen=null})}
 function persist(){
- try{localStorage.setItem('railplan.1',JSON.stringify({s,stock}));$('status').textContent='已存本机'}catch{$('status').textContent='请导出备份'}
+ try{localStorage.setItem('railplan.1',JSON.stringify({s,stock,favorites:[...favorites]}));$('status').textContent='已存本机'}catch{$('status').textContent='请导出备份'}
 }
 function update(){
- play(false);distance=0;report=analyze(s);
- $('checks').textContent=report.loops.length+' 条环线 · '+report.open.length+' 开口 · '+report.residuals.length+' 微差 · '+(report.off.length+report.overlap.length)+' 风险 ›';
- $('checks').className=report.open.length||report.off.length||report.overlap.length?'bad':'';
+ play(false);distance=0;focusRisk=null;report=analyze(s);
+ $('checks').textContent=report.loops.length+' 条环线 · '+report.open.length+' 开口 · '+report.residuals.length+' 微差 · '+(report.off.length+report.alerts.length)+' 提示 ›';
+ $('checks').className=report.open.length||report.off.length||report.alerts.length?'bad':'';
  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
  inspect();draw();persist()
 }
@@ -748,6 +1325,12 @@ cv.onpointerdown=e=>{
  if(e.button===2){mode('pick');return}
  cv.setPointerCapture(e.pointerId);
  const v=pos(e);
+ if(e.button!==1&&tool==='fill'){
+  const q=closest(v,report.open.filter(a=>show(a.g)),Math.max(2,19/scale));
+  if(!q){toast('请点击红色开口，拖动空白区可平移。');drag={p:null,a:e.clientX,b:e.clientY,dx,dy};return}
+  if(!anchor||measureEnd){anchor=q;measureEnd=null;fillPreview=[]}else measureEnd=q;
+  inspect();draw();return
+ }
  if(e.button!==1&&tool==='ruler'){
   if(measureEnd){anchor=measureEnd=null}
   if(anchor)measureEnd=atPort(e);else anchor=atPort(e);inspect();draw();return
@@ -755,7 +1338,7 @@ cv.onpointerdown=e=>{
  if(e.button!==1&&tool==='add'){
   const p=preview(e);ghost=null;edit(()=>s.items.push(p));return
  }
- chosen=e.button===1?null:hit(v)||null;drag={moving:null,p:chosen,old:chosen&&{...chosen},a:e.clientX,b:e.clientY,dx,dy};
+ focusRisk=null;chosen=e.button===1?null:hit(v)||null;drag={moving:null,p:chosen,old:chosen&&{...chosen},a:e.clientX,b:e.clientY,dx,dy};
  inspect();draw()
 };
 cv.onpointermove=e=>{
@@ -779,6 +1362,16 @@ $('list').onclick=e=>{
  const c=catalog[id];if(c.high){level=1;$('layer').value=1}
  mode('add',id);$('aside').classList.remove('open')
 };
+$('settings').onclick=settingsDialog;
+$('fill').onclick=()=>mode('fill');
+$('showEnv').onclick=()=>{$('showEnv').classList.toggle('on',outlines=!outlines);draw()};
+$('favs').onclick=()=>{$('favs').classList.toggle('on',favoriteOnly=!favoriteOnly);library()};
+$('myKit').onclick=()=>{$('myKit').classList.toggle('on',inStockOnly=!inStockOnly);library()};
+function resetLibrary(){
+ $('brand').value=$('search').value='';kind='全部';favoriteOnly=inStockOnly=false;
+ for(const id of ['favs','myKit'])$(id).classList.remove('on');library()
+}
+$('clear').onclick=resetLibrary;
 $('tabs').onclick=e=>{if(e.target.tagName==='BUTTON'){kind=e.target.textContent;library()}};
 $('search').oninput=$('brand').onchange=library;
 $('library').onclick=()=>$('aside').classList.add('open');$('closeLib').onclick=()=>$('aside').classList.remove('open');
@@ -794,7 +1387,7 @@ $('undo').onclick=()=>restore(undo,redo);$('redo').onclick=()=>restore(redo,undo
 window.onkeydown=e=>{
  if(dlg.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  const k=e.key.toLowerCase();
- if(k==='escape')mode('pick');
+ if(k==='escape'){mode('pick');$('aside').classList.remove('open')}
  else if(k==='delete'||k==='backspace')remove();
  else if(k==='r')rotate(e.shiftKey?-15:15);
  else if(k==='f'&&catalog[chosen?.id||addID]?.r)flip();
@@ -817,22 +1410,22 @@ $('plans').onclick=()=>{
  <p>改尺寸时保留原坐标。容差只用于判定试跑是否连通，微差仍会标记。填 0 即严格模式。</p>
  <div class="row"><button class="primary" id="resize">应用尺寸与容差</button><button id="blank">新建空白图</button></div>
  <h2>载入示例</h2><p>替换当前画面，可撤销。建议先导出需保留的方案。</p>
- <div class="row" id="presets"><button data-p="basic">TOMIX 双线</button><button data-p="high">城市高架四线</button><button data-p="large">5.6 m 长编组</button><button data-p="kato">KATO 双线</button><button data-p="show">站区展示</button><button data-p="gap">140 mm 接缝测试</button></div>
- <button id="calc">配轨计算</button>`);
+ <div class="row" id="presets"><button data-p="bench">补轨与桥梁练习</button><button data-p="peco">PECO 双线</button><button data-p="basic">TOMIX 双线</button><button data-p="high">城市高架四线</button><button data-p="large">5.6 m 长编组</button><button data-p="kato">KATO 双线</button><button data-p="show">站区展示</button><button data-p="gap">140 mm 接缝测试</button></div>
+ <button id="planCalc">配轨计算</button>`);
  function apply(name){
   if(!valid())return;
   remember(snapshot());const d=name?preset(name):s;
   if(!name||name==='blank')Object.assign(d,{W:+$('W').value,H:+$('H').value,tol:+$('tol').value});
-  d.custom=s.custom;level=0;$('layer').value=0;solo=false;$('solo').classList.remove('on');
+  d.custom=s.custom;if(name==='blank')d.settings=config(s);level=0;$('layer').value=0;solo=false;$('solo').classList.remove('on');
   dlg.close();install(d);resize(true);
   if(name==='gap')toast('上排正好，中排超长 5 mm，下排短 37 mm。点击检查可定位。',6000)
  }
  $('blank').onclick=()=>apply('blank');$('resize').onclick=()=>apply();
  $('presets').onclick=e=>{if(e.target.dataset.p)apply(e.target.dataset.p)};
- $('calc').onclick=calculator
+ $('planCalc').onclick=calculator
 };
 function calculator(){
- modal('直轨配轨计算',`<div class="row"><select id="calcBrand"><option>TOMIX</option><option>KATO</option><option>Fleischmann</option><option>Atlas</option></select>${number('target','目标间隙 mm',140,.01,20000)}${number('deg','铺设偏角 °',0,-180,180)}</div>
+ modal('直轨配轨计算',`<div class="row"><select id="calcBrand"><option>TOMIX</option><option>PECO</option><option>长鸣</option><option>KATO</option><option>Fleischmann</option><option>Atlas</option></select>${number('target','目标间隙 mm',140,.01,20000)}${number('deg','铺设偏角 °',0,-180,180)}</div>
  <label>直轨长度相加，单位 mm　<input style="width:100%" id="expr" value="72.5 + 72.5"></label>
  <p id="answer" class="help"></p><p>假设所有直轨保持同一方向。两端要同时满足位置与切线要求。推荐组合只考虑固定单线直轨长度。</p>`);
  function run(){
@@ -843,22 +1436,8 @@ function calculator(){
  }
  for(const e of dlg.querySelectorAll('input,select'))e.oninput=run;run()
 }
-$('checks').onclick=()=>{
- const r=report,arr=[];
- for(const {a,b,d} of r.residuals)arr.push([a,'微差 '+mm(d)+' · 容差内，未拉伸']);
- for(const a of r.open){
-  const b=closest(a,r.open.filter(b=>a.g!==b.g&&compatible(a.g,b.g)&&Math.abs(diff(b.a,a.a+180))<.01),5000);
-  let msg='开口';
-  if(b){const m=measure(a,b);msg+=' · 最近反向口 '+(m.x<0?'重叠 ':'留白 ')+mm(Math.abs(m.x))+' · 横偏 '+mm(m.y)}
-  arr.push([a,msg])
- }
- for(const g of r.off)arr.push([{...g.p,g},'超出桌面']);
- for(const g of r.overlap)arr.push([{...g.p,g},'建筑靠近或覆盖同层轨道']);
- modal('几何检查',`<p>${r.loops.length} 条试跑环线 · 容差 ${mm(s.tol??.3)} · ${arr.length} 条提示</p>
- <div id="records">${arr.map(([a,t],i)=>`<p><button data-j="${i}">定位</button>　${esc(a.g.c.name)}　${t}</p>`).join('')||'没有发现开口、越界或建筑压轨。'}</div>
- <p class="sub">查找同品牌同层最近反向端口，可能位于另一线。检查只估算平面占用，不检验所有轨道重叠、桥墩、车辆限界或电气连接。</p>`);
- $('records').onclick=e=>{if(!e.target.dataset.j)return;const a=arr[+e.target.dataset.j][0];dlg.close();mode('pick');level=a.g.p.z;$('layer').value=level;chosen=a.g.p;center(a,Math.max(scale,3));inspect()}
-};
+$('checks').onclick=diagnostics;
+dlg.onclose=()=>{library();if(tool==='fill'){inspect();draw()}};
 function download(name,data,type='application/json'){
  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -894,28 +1473,30 @@ $('stock').onclick=()=>{
 
 
 $('custom').onclick=()=>{
- modal('录入零件',`<div class="row"><input id="title" maxlength="48" placeholder="零件名称" class="grow" required><select id="type"><option>建筑</option><option>直轨</option><option>弯轨</option></select><select id="sys"><option>自定义</option><option>TOMIX</option><option>KATO</option><option>Fleischmann</option><option>Atlas</option></select></div>
+ modal('录入零件',`<div class="row"><input id="title" maxlength="48" placeholder="零件名称" class="grow" required><select id="type"><option>建筑</option><option>直轨</option><option>弯轨</option></select><select id="sys"><option>自定义</option><option>TOMIX</option><option>PECO</option><option>长鸣</option><option>KATO</option><option>Fleischmann</option><option>Atlas</option></select></div>
  <div class="row" id="values"></div><p>轨道只吸附到同层、同系统端点。自定尺寸随方案一起保存。</p><button class="primary" id="ok">录入并放置</button>`);
  function params(){
   $('values').innerHTML=[number('v1','长',100)+number('v2','宽',80)+number('v3','高',60),number('v1','长度',140),number('v1','半径',317)+number('v2','角度 °',45,.01,180)][$('type').selectedIndex]+' mm'
  }
- $('type').onchange=params;params();
+ $('type').onchange=params;params();if([...$('sys').options].some(o=>o.value===$('brand').value))$('sys').value=$('brand').value;
  $('ok').onclick=()=>{
   if(!valid())return;
   const id='u'+Date.now(),v=+$('v1').value,m=+$('v2')?.value;
   const c={id,name:$('title').value,brand:$('sys').value,custom:true,...[{w:v,d:m,h:+$('v3')?.value,style:'house'},{l:v},{r:v,a:m}][$('type').selectedIndex]};
-  edit(()=>{s.custom.push(c);catalog[id]=c});dlg.close();$('search').value='';$('brand').value='';kind='全部';mode('add',id);$('aside').classList.remove('open')
+  edit(()=>{s.custom.push(c);catalog[id]=c});dlg.close();resetLibrary();mode('add',id);$('aside').classList.remove('open')
  }
 };
 $('help').onclick=()=>modal('使用说明',`<p><b>1　开始铺轨</b></p>选择「方案与尺寸」新建画布，最大 100 × 100 米。左侧点选零件，再点画布连续放置。端点靠近自动对齐。地面为绿，高架为蓝。按 Alt 临时关闭吸附，右键或 Esc 结束铺设。
 <p><b>2　精调坐标</b></p>轨道采用起端中心，建筑采用中心点。角度顺时针为正，0° 向右。按 R 旋转 15°，F 反向弯曲，方向键移 1 mm，Alt 加方向键移 0.1 mm。按 Delete 删除。拖动空白平移，滚轮缩放。
-<p><b>3　检查误差</b></p>红点是开口，橙点是试跑容差内的微差，默认 0.3 mm。可设为 0。选择「测量接缝」依次点两个端点，或打开下方检查表定位。模型不会自动伸缩。双渡线内部路径仅为示意，场景图形为自绘占地简图。<p><b>4　保存</b></p>自动保存仅保留最后一个方案，本地文件换位置可能丢失。请分别导出方案和库存。试跑仅展示连通关系。`);
+<p><b>3　检查误差</b></p>红点是开口，黄色三角是工程提示，橙点是试跑容差内的微差，默认 0.3 mm。可设为 0。选择「测量」依次点两个端点，或打开下方检查表定位。模型不会自动伸缩。双渡线内部路径仅为示意，场景图形为自绘占地简图。<p><b>4　工程检查</b></p>选中轨道点「坡度」设置起终标高，选中桥墩填写高度。点击「工程参数」修改车辆尺寸和允许坡度。「限界」显示车体扫掠宽度。点底部提示定位冲突。
+<p><b>5　自动补轨</b></p>点击「自动补轨」，依次点两个红色开口。也可从「开口列表」按坐标选起点和终点。绿色预览可确认铺入。可勾选仅使用库存。想试一试可打开「补轨练习」。
+<p><b>6　保存</b></p>自动保存仅保留最后一个方案，本地文件换位置可能丢失。请分别导出方案和库存。试跑仅展示连通关系。`);
 function parsePlan(d){
  const between=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
  if(!d||d.version!==1||!between(d.W,50,1e5)||!between(d.H,50,1e5)||!between(d.tol??0,0,1)||!Array.isArray(d.items)||d.items.length>15000||!Array.isArray(d.custom)||d.custom.length>5000)throw Error();
  const ids=new Set(baseIDs);
  const custom=d.custom.map(c=>{
-  if(!/^u[0-9]+$/.test(c.id)||ids.has(c.id)||typeof c.name!=='string'||c.name.length>80||!['自定义',T,K,'Fleischmann','Atlas'].includes(c.brand))throw Error();
+  if(!/^u[0-9]+$/.test(c.id)||ids.has(c.id)||typeof c.name!=='string'||c.name.length>80||!brands.includes(c.brand))throw Error();
   ids.add(c.id);const x={id:c.id,brand:c.brand,name:c.name,custom:true};
   if(between(c.l,1,1e5))return {...x,l:c.l};
   if(between(c.r,1,1e5)&&between(c.a,.01,180))return {...x,r:c.r,a:c.a};
@@ -924,9 +1505,15 @@ function parsePlan(d){
  });
  const items=d.items.map(p=>{
   if(!ids.has(p.id)||![p.x,p.y,p.a].every(n=>between(n,-1e6,1e6))||![1,-1].includes(p.sign)||![0,1].includes(p.z))throw Error();
-  return {...item(p.id,p.x,p.y,p.a,p.z,p.sign),switch:!!p.switch}
+  const x={...item(p.id,p.x,p.y,p.a,p.z,p.sign),switch:!!p.switch};
+  for(const [id,m,n] of [['h0',-500,2000],['h1',-500,2000],['bh',.1,2000],['opening',1,83],['deck',0,100]]){
+   if(p[id]===undefined)continue;
+   if(!between(p[id],m,n))throw Error();
+   x[id]=p[id]
+  }
+  return x
  });
- return {W:d.W,H:d.H,tol:d.tol??.3,version:1,custom,items}
+ return {settings:validateSettings(d.settings),W:d.W,H:d.H,tol:d.tol??.3,version:1,custom,items}
 }
 function readStock(v){
  if(!v||typeof v!=='object'||Array.isArray(v))throw Error();
@@ -951,7 +1538,7 @@ $('file').onchange=async e=>{
 };
 try{
  const data=JSON.parse(localStorage.getItem('railplan.1'));
- if(data){s=parsePlan(data.s);stock=readStock(data.stock)}
+ if(data){s=parsePlan(data.s);stock=readStock(data.stock);favorites=new Set(data.favorites||[])}
 }catch{toast('未能恢复本地草稿，请用导出的 JSON 打开。')}
 install(s);resize(true);new ResizeObserver(()=>resize(false)).observe(cv);
 

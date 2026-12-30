@@ -35,7 +35,8 @@ function geometry(p){
  }
  return {p,c,paths,ports,edges};
 }
-function compatible(a,b){return a.p.z===b.p.z&&a.c.brand===b.c.brand}
+function sameSystem(a,b){return a.c.brand===b.c.brand&&(a.c.system||'rail')===(b.c.system||'rail')}
+function compatible(a,b){return a.p.z===b.p.z&&sameSystem(a,b)}
 function projectSnap(p,all,limit){
  const m=geometry(p);let best=null;
  for(const g of all)if(g.p!==p&&compatible(g,m))for(const b of g.ports)for(const a of m.ports){
@@ -47,10 +48,11 @@ function projectSnap(p,all,limit){
  p.a=mod(p.a+delta,360);p.x=q.x;p.y=q.y;return true;
 }
 function analyze(s){
- const parts=s.items.map(geometry),ports=[],edges=[],off=[],open=[],loops=[],overlap=[];
+ const cfg=config(s),steps=[],parts=s.items.map(geometry),ports=[],edges=[],off=[],open=[],loops=[],overlap=[];
  for(const g of parts){
   const i=ports.length;
-  for(const v of g.ports)ports.push({...v,g});
+  const [h0,h1]=heights(g.p,cfg);
+  g.ports.forEach((v,k)=>ports.push({...v,g,k,h:k%2?h1:h0}));
   for(const e of g.edges){
    const link={start:ports[i+e.src],end:ports[i+e.dst],pts:e.pts};
    link.start.link=link;link.end.link=link;edges.push(link);
@@ -68,10 +70,14 @@ function analyze(s){
   bins.get(k).push(a);
  }
  for(const a of ports)if(!a.peer){
-  let candidate,dd=(s.tol??.3)+1e-7;
+  let candidate,mismatch,dd=(s.tol??.3)+1e-7;
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)
    for(const b of bins.get(key(Math.floor(a.x)+i,Math.floor(a.y)+j))||[])
-    if(!b.peer&&a.g!==b.g&&compatible(a.g,b.g)&&Math.abs(diff(a.a,b.a+180))<1e-7&&dist(a,b)<dd){candidate=b;dd=dist(a,b)}
+    if(!b.peer&&a.g!==b.g&&sameSystem(a.g,b.g)&&Math.abs(diff(a.a,b.a+180))<1e-7&&dist(a,b)<dd){
+     if(Math.abs(a.h-b.h)>1e-6)mismatch=b;
+     else{candidate=b;dd=dist(a,b)}
+    }
+  if(!candidate&&mismatch)steps.push([a,mismatch]);
   if(candidate){a.peer=candidate;candidate.peer=a;if(dd>1e-7)residuals.push({a,b:candidate,d:dd})}else open.push(a);
  }
  for(const start of edges)if(!start.used){
@@ -87,10 +93,10 @@ function analyze(s){
    loops.push({z:start.start.g.p.z,pts,length});
   }
  }
- for(const a of parts)if(a.box)for(const b of parts)if(a!==b&&a.p.z===b.p.z&&!b.box&&dist(a.p,b.p)<Math.hypot(a.c.w,a.c.d)/2+(b.c.l||b.c.r*b.c.a*rad)+(b.c.g||0)+40){
-  if(b.samples.some(v=>{const h=local(a.p,v);return Math.abs(h.x)<a.c.w/2+9&&Math.abs(h.y)<a.c.d/2+9}))overlap.push(a);
- }
- return {parts,ports,residuals,off,open,loops,overlap:[...new Set(overlap)]};
+ const result={parts,ports,residuals,off,open,loops,steps,overlap:[]};
+ result.alerts=engCheck(s,result);
+ result.overlap=[...new Set(result.alerts.filter(a=>a.g.box).map(a=>a.g))];
+ return result;
 }
 function local(p,v){return tr({x:0,y:0,a:-p.a},v.x-p.x,v.y-p.y)}
 function locate(loop,s){
@@ -116,6 +122,20 @@ function preset(name){
   chain((s.W-catalog[straight].l*n)/2,s.H/2-r,0,z,[...half,...half]);
  }
  if(name==='blank')return s;
+ if(name==='bench'){
+  s.W=1600;s.H=850;
+  put('S280',100,130);put('S280',520,130);
+  put('C317-45',1040,160);put('pier',1158,201);
+  put('S280',100,415);put('S280',380,415);put('S280',660,415);
+  distribute(s.items.slice(-3),0,36);
+  put('S280',760,265,90);put('portal',760,381,0,0);
+  put('S280',1070,650);put('S280',1210,510,90,1);
+  return s
+ }
+ if(name==='peco'){
+  s.W=1400;s.H=750;s.settings={minR:220};oval(263.5,'ST-15','ST-11',4);oval(228,'ST-12','ST-11',4);
+  put('Ratio204',620,520);put('Ratio220',850,380);return s
+ }
  if(name==='large'){
   s.W=5600;s.H=2200;
   for(const [r,code,z] of [[317,'C317-45',0],[354,'C354-45',0],[446.5,'DC465',1]])oval(r,code,z?'DS280':'S280',16,z);
@@ -159,13 +179,9 @@ function bill(s,stock){
  return [...rows].map(([id,n])=>({id,n,have:stock[id]||0,need:Math.max(0,n-(stock[id]||0))}));
 }
 function exactFill(target,brand){
- // Half-millimetre units for fixed straight tracks. Ignore SKU variants.
- const n=Math.round(target*2);
- if(n<1||n>40000||Math.abs(n-target*2)>1e-6)return null;
- const lengths=[...new Set(Object.values(catalog).filter(c=>c.brand===brand&&c.l&&!c.g&&!c.branch&&!c.cross&&!c.high&&Number.isInteger(2*c.l)&&!/供电|触点|解钩/.test(c.name)).map(c=>c.l*2))].sort((a,b)=>b-a);
- const count=new Array(n+1).fill(Infinity),pick=[];count[0]=0;
- for(let i=1;i<=n;i++)for(const l of lengths)if(l<=i&&count[i-l]+1<count[i]){count[i]=count[i-l]+1;pick[i]=l}
- if(!pick[n])return null;
- const r={};for(let i=n;i;i-=pick[i])r[pick[i]/2]=(r[pick[i]/2]||0)+1;
+ const pool=Object.values(catalog).filter(c=>c.brand===brand&&c.l&&!c.g&&!c.branch&&!c.cross&&!c.high&&!c.special&&!c.approx&&!/供电|触点|解钩/.test(c.name));
+ const pieces=cover(target,pool);
+ if(!pieces?.length)return null;
+ const r={};for(const c of pieces)r[c.l]=(r[c.l]||0)+1;
  return Object.entries(r).map(([l,k])=>l+' × '+k).join(' + ');
 }
